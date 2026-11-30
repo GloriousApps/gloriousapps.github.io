@@ -1,0 +1,761 @@
+/* ==========================================================================
+   DRAFTCALC // PRODUCT SITE
+   Carries the app's own identity rather than the Tooling Lab's: the dark
+   slate the calculator runs on, its teal accent, the Aero Glass panels and
+   the coloured key row that people recognise from the keypad.
+   ========================================================================== */
+
+:root {
+  /* Straight from the app's Tailwind theme */
+  --dc-primary: #f45d5d;
+  --dc-secondary: #fcd35f;
+  --dc-accent: #389d8f;
+  --dc-accent-bright: #3fcbb7;
+  --dc-surface: #2d3136;
+  --dc-surface-dark: #23272b;
+  --dc-bg: #1a1d21;
+  --dc-display: #111315;
+  --dc-blue: #2f6ea5;
+
+  --dc-ink: #f3f5f7;
+  --dc-text: #d7dee5;
+  --dc-sub: #9aa5b1;
+  --dc-dim: #6b7682;
+  --dc-rule: #32383f;
+
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --dc-radius: 14px;
+  --dc-shadow: 0 24px 54px rgba(0, 0, 0, 0.42);
+
+  --lang-border: rgba(154, 165, 177, 0.3);
+  --lang-bg: rgba(17, 19, 21, 0.7);
+  --lang-ink: var(--dc-sub);
+  --lang-ink-active: #0b1416;
+  --lang-accent: var(--dc-accent-bright);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--dc-bg);
+  color: var(--dc-text);
+  font-family: var(--font-display);
+  line-height: 1.65;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 12% -5%, rgba(25, 116, 215, 0.28), transparent 38%),
+    radial-gradient(circle at 92% 8%, rgba(56, 157, 143, 0.22), transparent 36%),
+    radial-gradient(circle at 70% 100%, rgba(136, 55, 164, 0.16), transparent 42%);
+  background-attachment: fixed;
+}
+
+a {
+  color: var(--dc-accent-bright);
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 5vw, 2.5rem);
+}
+
+/* --- Aero Glass panel, the app's signature surface ------------------------ */
+.glass {
+  background: rgba(15, 31, 48, 0.55);
+  border: 1px solid rgba(174, 215, 255, 0.18);
+  border-radius: var(--dc-radius);
+  backdrop-filter: blur(26px) saturate(145%);
+  -webkit-backdrop-filter: blur(26px) saturate(145%);
+  box-shadow: var(--dc-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* --- Header --------------------------------------------------------------- */
+.dc-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem clamp(1rem, 5vw, 2.5rem);
+  background: rgba(26, 29, 33, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--dc-rule);
+}
+
+.dc-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.dc-logo img {
+  height: 30px;
+  width: auto;
+}
+
+.dc-logo .pro-chip {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #241a00;
+  background: var(--dc-secondary);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.dc-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.dc-nav a {
+  color: var(--dc-sub);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: color 0.2s ease;
+}
+
+.dc-nav a:hover {
+  color: var(--dc-ink);
+}
+
+.dc-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.dc-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border: 1px solid var(--dc-rule);
+  border-radius: 999px;
+  color: var(--dc-sub);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.dc-back:hover {
+  color: var(--dc-accent-bright);
+  border-color: var(--dc-accent-bright);
+}
+
+/* --- Hero ----------------------------------------------------------------- */
+.dc-hero {
+  padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(2rem, 5vw, 3.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 5vw, 3.5rem);
+  align-items: center;
+}
+
+.dc-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  border: 1px solid rgba(252, 211, 95, 0.45);
+  background: rgba(252, 211, 95, 0.08);
+  border-radius: 999px;
+  color: var(--dc-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.dc-status .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dc-secondary);
+  box-shadow: 0 0 9px var(--dc-secondary);
+  animation: dc-pulse 1.9s infinite;
+}
+
+@keyframes dc-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.82); }
+}
+
+.dc-hero h1 {
+  margin-top: 1.1rem;
+  font-size: clamp(2.1rem, 5vw, 3.2rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  color: var(--dc-ink);
+}
+
+.dc-hero h1 em {
+  font-style: normal;
+  color: var(--dc-accent-bright);
+}
+
+.dc-hero .lede {
+  margin-top: 1rem;
+  max-width: 34rem;
+  color: var(--dc-sub);
+  font-size: clamp(0.98rem, 1.4vw, 1.1rem);
+}
+
+.dc-expression {
+  margin-top: 1.5rem;
+  padding: 1rem 1.2rem;
+  border-radius: 10px;
+  background: var(--dc-display);
+  border: 1px solid var(--dc-rule);
+  font-family: var(--font-mono);
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  color: var(--dc-sub);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.dc-expression .eq {
+  color: var(--dc-secondary);
+}
+
+.dc-expression .out {
+  color: var(--dc-ink);
+  font-weight: 700;
+}
+
+.dc-cta-row {
+  margin-top: 1.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.dc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 20px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: transform 0.18s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.dc-btn:active {
+  transform: translateY(1px);
+}
+
+.dc-btn.primary {
+  background: var(--dc-accent);
+  color: #06201d;
+  box-shadow: 0 5px 0 #1f6960, 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+.dc-btn.primary:hover {
+  background: var(--dc-accent-bright);
+}
+
+.dc-btn.ghost {
+  border-color: var(--dc-rule);
+  color: var(--dc-text);
+  background: rgba(45, 49, 54, 0.55);
+}
+
+.dc-btn.ghost:hover {
+  color: var(--dc-ink);
+  border-color: var(--dc-sub);
+}
+
+.dc-btn.pending {
+  border: 1px dashed rgba(252, 211, 95, 0.5);
+  background: rgba(252, 211, 95, 0.07);
+  color: var(--dc-secondary);
+  cursor: default;
+}
+
+.dc-note {
+  margin-top: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--dc-dim);
+  letter-spacing: 0.03em;
+}
+
+/* --- Hero device ---------------------------------------------------------- */
+.dc-device {
+  justify-self: center;
+  width: min(100%, 320px);
+  padding: 12px;
+  border-radius: 28px;
+  background: rgba(15, 31, 48, 0.5);
+  border: 1px solid rgba(174, 215, 255, 0.2);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: var(--dc-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.dc-device img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+
+/* --- Key strip: the keypad's colour language, used as a divider ---------- */
+.dc-keystrip {
+  display: flex;
+  gap: 6px;
+  margin: 0 auto;
+  max-width: 1140px;
+  padding: 0 clamp(1rem, 5vw, 2.5rem);
+}
+
+.dc-keystrip span {
+  flex: 1;
+  height: 5px;
+  border-radius: 3px;
+  opacity: 0.85;
+}
+
+/* --- Sections ------------------------------------------------------------- */
+.dc-section {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+}
+
+.dc-section-head {
+  max-width: 44rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+.dc-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dc-accent-bright);
+}
+
+.dc-section-head h2 {
+  margin-top: 0.5rem;
+  font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--dc-ink);
+}
+
+.dc-section-head p {
+  margin-top: 0.6rem;
+  color: var(--dc-sub);
+}
+
+/* --- Feature grid --------------------------------------------------------- */
+.dc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 1rem;
+}
+
+.dc-feature {
+  padding: 1.4rem 1.4rem 1.5rem;
+  border-radius: 12px;
+  background: rgba(45, 49, 54, 0.45);
+  border: 1px solid var(--dc-rule);
+  transition: border-color 0.22s ease, transform 0.22s ease;
+}
+
+.dc-feature:hover {
+  transform: translateY(-3px);
+  border-color: var(--dc-accent);
+}
+
+.dc-feature .ico {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.dc-feature h3 {
+  margin-top: 0.7rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--dc-ink);
+}
+
+.dc-feature p {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--dc-sub);
+}
+
+/* --- Pro panel ------------------------------------------------------------ */
+.dc-pro {
+  padding: clamp(1.6rem, 4vw, 2.4rem);
+  border-radius: var(--dc-radius);
+  border: 1px solid rgba(252, 211, 95, 0.3);
+  background: linear-gradient(135deg, rgba(252, 211, 95, 0.09), rgba(244, 93, 93, 0.06));
+}
+
+.dc-pro-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.dc-pro-head h2 {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 700;
+  color: var(--dc-ink);
+  letter-spacing: -0.02em;
+}
+
+.dc-pro-list {
+  margin-top: 1.4rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.9rem;
+  list-style: none;
+}
+
+.dc-pro-list li {
+  padding: 1rem 1.1rem;
+  border-radius: 10px;
+  background: rgba(17, 19, 21, 0.5);
+  border: 1px solid var(--dc-rule);
+}
+
+.dc-pro-list strong {
+  display: block;
+  color: var(--dc-ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.dc-pro-list span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.86rem;
+  color: var(--dc-sub);
+}
+
+/* --- Screenshots ---------------------------------------------------------- */
+.dc-shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+  gap: 1.1rem;
+}
+
+.dc-shot figure {
+  margin: 0;
+}
+
+.dc-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--dc-rule);
+  background: var(--dc-display);
+}
+
+.dc-shot figcaption {
+  margin-top: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--dc-dim);
+  text-transform: uppercase;
+}
+
+/* --- Platform & shortcuts ------------------------------------------------- */
+.dc-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.1rem;
+}
+
+/* While the keyboard-shortcut panel is held back for the desktop release, the
+   release-details panel stands alone and should not stretch the full width. */
+.dc-split.single {
+  grid-template-columns: minmax(0, 560px);
+}
+
+.dc-panel {
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--dc-rule);
+  background: rgba(35, 39, 43, 0.55);
+}
+
+.dc-panel h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--dc-ink);
+}
+
+.dc-panel h3 small {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--dc-dim);
+}
+
+.dc-specs {
+  margin-top: 1rem;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.dc-specs li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px dashed var(--dc-rule);
+  font-size: 0.88rem;
+  color: var(--dc-sub);
+}
+
+.dc-specs li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.dc-specs .val {
+  color: var(--dc-ink);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.dc-keys {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.dc-keys kbd {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--dc-ink);
+  background: var(--dc-surface);
+  border: 1px solid var(--dc-rule);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  padding: 4px 9px;
+}
+
+.dc-keys-note {
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--dc-sub);
+}
+
+/* --- Desktop / Windows Portable ------------------------------------------- */
+.dc-desktop {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  padding: clamp(1.5rem, 4vw, 2.4rem);
+  border-radius: var(--dc-radius);
+  border: 1px solid var(--dc-rule);
+  background: linear-gradient(135deg, rgba(47, 110, 165, 0.12), rgba(56, 157, 143, 0.06));
+}
+
+.dc-desktop-copy h2 {
+  margin-top: 0.9rem;
+  font-size: clamp(1.4rem, 3vw, 1.95rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--dc-ink);
+}
+
+.dc-desktop-copy p {
+  margin-top: 0.7rem;
+  color: var(--dc-sub);
+  font-size: 0.95rem;
+}
+
+.dc-desktop-copy .dc-specs {
+  margin-top: 1.2rem;
+}
+
+/* A plain window frame around the capture, so it reads as a desktop app
+   rather than a stray screenshot. */
+.dc-window {
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(174, 215, 255, 0.18);
+  background: var(--dc-display);
+  box-shadow: var(--dc-shadow);
+}
+
+.dc-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  background: var(--dc-surface-dark);
+  border-bottom: 1px solid var(--dc-rule);
+}
+
+.dc-window-bar .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.dc-window-bar .dot.red { background: #f45d5d; }
+.dc-window-bar .dot.amber { background: #fcd35f; }
+.dc-window-bar .dot.green { background: #389d8f; }
+
+.dc-window-title {
+  margin-left: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: var(--dc-dim);
+}
+
+.dc-window img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dc-window figcaption {
+  padding: 0.7rem 1rem 0.9rem;
+  background: var(--dc-surface-dark);
+  border-top: 1px solid var(--dc-rule);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dc-dim);
+}
+
+@media (max-width: 880px) {
+  .dc-desktop {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Privacy strip -------------------------------------------------------- */
+.dc-privacy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  padding: clamp(1.3rem, 3vw, 1.8rem);
+  border-radius: 12px;
+  border: 1px solid rgba(56, 157, 143, 0.35);
+  background: rgba(56, 157, 143, 0.07);
+}
+
+.dc-privacy p {
+  max-width: 44rem;
+  color: var(--dc-text);
+  font-size: 0.93rem;
+}
+
+.dc-privacy .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* --- Footer --------------------------------------------------------------- */
+.dc-footer {
+  margin-top: 2rem;
+  border-top: 1px solid var(--dc-rule);
+  padding: 1.5rem 0 2.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.5rem;
+  font-size: 0.8rem;
+  color: var(--dc-dim);
+}
+
+.dc-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  align-items: center;
+}
+
+.dc-footer a {
+  color: var(--dc-sub);
+  text-decoration: none;
+}
+
+.dc-footer a:hover {
+  color: var(--dc-accent-bright);
+}
+
+/* --- Narrow screens ------------------------------------------------------- */
+@media (max-width: 880px) {
+  .dc-hero {
+    grid-template-columns: 1fr;
+  }
+  .dc-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .dc-logo img {
+    height: 25px;
+  }
+  .dc-back span:not([aria-hidden]) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,352 @@
+/* ==========================================================================
+   GLORIOUSAPPS // ENTRY GATEWAY
+   The single screen that stands in front of everything else: pick a product
+   line, pick a language. Deliberately quiet - the two destinations have very
+   different visual identities, so this page commits to neither.
+   ========================================================================== */
+
+:root {
+  --gate-bg: #05070d;
+  --gate-panel: #0b1020;
+  --gate-panel-hover: #111a30;
+  --gate-border: #1b2439;
+  --gate-text: #e2e8f0;
+  --gate-sub: #8b9ab1;
+  --gate-dim: #4a5568;
+  --gate-cyan: #00f2fe;
+  --gate-teal: #3fcbb7;
+  --gate-amber: #fbbf24;
+
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'DM Mono', 'JetBrains Mono', ui-monospace, monospace;
+
+  --lang-border: rgba(148, 163, 184, 0.28);
+  --lang-bg: rgba(11, 16, 32, 0.75);
+  --lang-ink: #8b9ab1;
+  --lang-ink-active: #05070d;
+  --lang-accent: #e2e8f0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--gate-bg);
+  color: var(--gate-text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  background-image:
+    radial-gradient(circle at 50% -10%, rgba(0, 242, 254, 0.1), transparent 55%),
+    radial-gradient(circle at 15% 110%, rgba(63, 203, 183, 0.08), transparent 45%),
+    linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+}
+
+/* --- Header --------------------------------------------------------------- */
+.gate-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem clamp(1rem, 5vw, 3.5rem);
+}
+
+.gate-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--gate-text);
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.gate-brand img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+
+.gate-brand .sub {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  color: var(--gate-dim);
+  border: 1px solid var(--gate-border);
+  border-radius: 2px;
+  padding: 2px 7px;
+  font-weight: 500;
+}
+
+/* --- Hero ----------------------------------------------------------------- */
+.gate-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1rem, 5vw, 3.5rem) 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.gate-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gate-cyan);
+  margin-bottom: 0.9rem;
+}
+
+.gate-title {
+  font-size: clamp(2rem, 5.2vw, 3.1rem);
+  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+}
+
+.gate-lede {
+  margin-top: 0.9rem;
+  max-width: 46rem;
+  color: var(--gate-sub);
+  font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+}
+
+/* --- Choice cards --------------------------------------------------------- */
+.gate-grid {
+  margin-top: clamp(2rem, 5vw, 3.2rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 1.1rem;
+}
+
+.gate-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.6rem 1.5rem 1.5rem;
+  border: 1px solid var(--gate-border);
+  border-radius: 10px;
+  background: var(--gate-panel);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.gate-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--card-accent, var(--gate-cyan));
+  opacity: 0.5;
+  transition: opacity 0.25s ease;
+}
+
+.gate-card:not(.is-soon):hover,
+.gate-card:not(.is-soon):focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--card-accent, var(--gate-cyan));
+  background: var(--gate-panel-hover);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  outline: none;
+}
+
+.gate-card:not(.is-soon):hover::before,
+.gate-card:not(.is-soon):focus-visible::before {
+  opacity: 1;
+}
+
+.gate-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.gate-card-idx {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  color: var(--gate-dim);
+}
+
+.gate-card-tag {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  border-radius: 2px;
+  border: 1px solid var(--card-accent, var(--gate-cyan));
+  color: var(--card-accent, var(--gate-cyan));
+  background: transparent;
+  white-space: nowrap;
+}
+
+.gate-card-art {
+  height: 56px;
+  display: flex;
+  align-items: center;
+}
+
+.gate-card-art img {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+.gate-card-art .glyph {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.gate-card h2 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #f8fafc;
+}
+
+.gate-card p {
+  color: var(--gate-sub);
+  font-size: 0.92rem;
+}
+
+.gate-card ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gate-card li {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: var(--gate-sub);
+  border: 1px solid var(--gate-border);
+  border-radius: 2px;
+  padding: 3px 7px;
+}
+
+.gate-card-go {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--card-accent, var(--gate-cyan));
+}
+
+/* --- "Other apps": a tile that announces itself and goes nowhere ---------- */
+.gate-card.is-soon {
+  cursor: default;
+  border-style: dashed;
+  background: rgba(11, 16, 32, 0.55);
+}
+
+.gate-card.is-soon h2,
+.gate-card.is-soon .gate-card-art {
+  opacity: 0.6;
+}
+
+.gate-card.is-soon::before {
+  background: var(--gate-amber);
+  opacity: 0.35;
+}
+
+.soon-veil {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 7, 13, 0.84);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.gate-card.is-soon:hover .soon-veil,
+.gate-card.is-soon:focus-within .soon-veil,
+.gate-card.is-soon:focus .soon-veil {
+  opacity: 1;
+  visibility: visible;
+}
+
+.soon-veil span {
+  font-family: var(--font-mono);
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gate-amber);
+  text-shadow: 0 0 22px rgba(251, 191, 36, 0.45);
+}
+
+/* --- Footer --------------------------------------------------------------- */
+.gate-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1.1rem clamp(1rem, 5vw, 3.5rem);
+  border-top: 1px solid var(--gate-border);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: var(--gate-dim);
+}
+
+.gate-footer a {
+  color: var(--gate-sub);
+  text-decoration: none;
+}
+
+.gate-footer a:hover {
+  color: var(--gate-cyan);
+}
+
+.gate-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  align-items: center;
+}
+
+@media (max-width: 560px) {
+  .gate-brand .sub {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,135 @@
+/* ==========================================================================
+   GLORIOUSAPPS // COMPONENT LAYER (Android & HyperOS site)
+   Loaded after tech-workspace.css. Holds the corrections and small components
+   that the base design system does not cover. The DraftCalc lockup that used
+   to live here moved to the DraftCalc site, which now carries its own look.
+   ========================================================================== */
+
+/* --- Sticky header overlap fix ---------------------------------------------
+   .site-header sticks at top:31px, which assumes the telemetry ticker is
+   exactly one line high. Between 768px and ~1100px the ticker wraps to two or
+   three lines and the header lands on top of it. The ticker is decorative, so
+   it is kept on one line and dropped before it can wrap; the header then sits
+   at the top on its own. */
+.telemetry-ticker {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+@media (max-width: 1180px) {
+  .telemetry-ticker {
+    display: none;
+  }
+  .site-header {
+    top: 0;
+  }
+}
+
+/* The header row runs out of width well before the 768px breakpoint the base
+   system uses: the brand badge is clipped and the nav collides with the
+   wordmark. Drop them one at a time instead. */
+@media (max-width: 1100px) {
+  .brand-badge {
+    display: none;
+  }
+}
+
+@media (max-width: 920px) {
+  .nav-menu {
+    display: none;
+  }
+}
+
+/* --- Evidence links --------------------------------------------------------
+   Figures and claims link to the thing that backs them (a licence file, the
+   repository) rather than standing alone. */
+.metric-link,
+.arch-desc a {
+  color: var(--neon-cyan);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(0, 242, 254, 0.4);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.metric-link:hover,
+.arch-desc a:hover {
+  color: var(--text-bright);
+  border-bottom-color: var(--text-bright);
+}
+
+/* --- Header utilities ------------------------------------------------------
+   The language switch and the link back to the entry gateway share the row
+   with the contact button. */
+.header-action {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.btn-gateway {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border: 1px solid var(--border-mid);
+  border-radius: 3px;
+  color: var(--text-sub);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.btn-gateway:hover {
+  color: var(--neon-cyan);
+  border-color: var(--neon-cyan);
+}
+
+/* --- Footer legal row ------------------------------------------------------ */
+.footer-links a.legal-link {
+  color: var(--text-dim);
+}
+
+.footer-links a.legal-link:hover {
+  color: var(--neon-cyan);
+}
+
+/* The header row now carries three controls (language, gateway, contact).
+   Shed them in order as the row runs out of width rather than letting the
+   brand and the buttons collide. */
+@media (max-width: 860px) {
+  .btn-gateway span:not([aria-hidden]) {
+    display: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .btn-terminal {
+    display: none;
+  }
+}
+
+/* --- Language switch colours for this site -------------------------------- */
+:root {
+  --lang-border: var(--border-mid);
+  --lang-bg: rgba(10, 15, 29, 0.7);
+  --lang-ink: var(--text-sub);
+  --lang-ink-active: #060911;
+  --lang-accent: var(--neon-cyan);
+}
+
+/* Respect a reduced-motion preference: the base system animates several
+   elements unconditionally. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

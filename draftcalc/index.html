@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="DraftCalc — feet, inch ve kesirlerle çalışan ölçü ve mühendislik hesap makinesi. Alan, hacim, çatı, merdiven, metraj ve maliyet. Android'de; masaüstü sürümü yakında." />
+    <meta name="author" content="Kadir Öztürk" />
+    <meta name="theme-color" content="#1a1d21" />
+    <title>DraftCalc — Ölçü &amp; Mühendislik Hesap Makinesi</title>
+
+    <link rel="canonical" href="https://gloriousapps.tech/draftcalc/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DraftCalc // GloriousApps" />
+    <meta property="og:url" content="https://gloriousapps.tech/draftcalc/" />
+    <meta property="og:title" content="DraftCalc — Ölçü &amp; Mühendislik Hesap Makinesi" />
+    <meta property="og:description" content="Feet, inch ve kesirleri ondalığa çevirmeden hesaplayın. Alan, hacim, çatı, merdiven, metraj ve maliyet." />
+    <meta property="og:image" content="https://gloriousapps.tech/assets/draftcalc/draftcalc-icon.png" />
+    <meta property="og:image:alt" content="DraftCalc" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DraftCalc — Ölçü &amp; Mühendislik Hesap Makinesi" />
+    <meta name="twitter:description" content="Feet, inch ve kesirleri ondalığa çevirmeden hesaplayın." />
+    <meta name="twitter:image" content="https://gloriousapps.tech/assets/draftcalc/draftcalc-icon.png" />
+
+    <link rel="icon" type="image/png" href="../assets/draftcalc/draftcalc-icon.png" />
+    <link rel="apple-touch-icon" href="../assets/draftcalc/draftcalc-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="../i18n.css" />
+
+    <script>
+      (function () {
+        var lang = 'tr';
+        try {
+          var stored = localStorage.getItem('gloriousapps-lang');
+          if (stored === 'tr' || stored === 'en') lang = stored;
+        } catch (e) {}
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('lang', lang);
+      })();
+    </script>
+  </head>
+  <body
+    data-doc-tr="DraftCalc — Ölçü &amp; Mühendislik Hesap Makinesi"
+    data-doc-en="DraftCalc — Measurement &amp; Engineering Calculator"
+  >
+    <header class="dc-header">
+      <a class="dc-logo" href="./">
+        <img src="../assets/draftcalc/draftcalc-wordmark.png" alt="DraftCalc" width="320" height="86" />
+        <span class="pro-chip">PRO</span>
+      </a>
+
+      <nav class="dc-nav" data-label-tr="Sayfa içi gezinme" data-label-en="Page navigation" aria-label="Sayfa içi gezinme">
+        <a href="#features"><span class="t-tr">Özellikler</span><span class="t-en">Features</span></a>
+        <a href="#pro"><span class="t-tr">Pro</span><span class="t-en">Pro</span></a>
+        <a href="#screens"><span class="t-tr">Ekranlar</span><span class="t-en">Screens</span></a>
+        <a href="#platforms"><span class="t-tr">Platformlar</span><span class="t-en">Platforms</span></a>
+        <a href="#desktop"><span class="t-tr">Masaüstü</span><span class="t-en">Desktop</span></a>
+      </nav>
+
+      <div class="dc-header-actions">
+        <div class="lang-switch" role="group" data-label-tr="Dil seçimi" data-label-en="Language selection" aria-label="Dil seçimi">
+          <button type="button" data-lang-set="tr" aria-pressed="true">TR</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="dc-back" href="../">
+          <span aria-hidden="true">←</span>
+          <span class="t-tr">TÜM UYGULAMALAR</span>
+          <span class="t-en">ALL APPS</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="wrap dc-hero">
+        <div>
+          <span class="dc-status">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="t-tr">v1.0.0 · YAKINDA GOOGLE PLAY'DE</span>
+            <span class="t-en">v1.0.0 · COMING SOON ON GOOGLE PLAY</span>
+          </span>
+
+          <h1 class="t-tr">Şantiyede metreyle nasıl çalışıyorsanız <em>öyle hesaplayın</em>.</h1>
+          <h1 class="t-en">Calculate the way you <em>work with a tape</em> on site.</h1>
+
+          <p class="lede">
+            <span class="t-tr">
+              DraftCalc feet, inch ve kesirleri ondalığa çevirmeden toplar, çıkarır ve çarpar.
+              Alan ile hacmi aynı ekranda verir; Pro kilidiyle çatı, merdiven, metraj ve
+              maliyet hesabı açılır.
+            </span>
+            <span class="t-en">
+              DraftCalc adds, subtracts and multiplies feet, inches and fractions without ever
+              converting to decimals. Area and volume land on the same screen, and the Pro
+              unlock adds roof, stairs, take-off and cost work.
+            </span>
+          </p>
+
+          <div class="dc-expression" aria-hidden="true">
+            <span>5 FEET 3 1/2 INCH &times; 4</span>
+            <span class="eq">=</span>
+            <span class="out">21 FEET 2 INCH</span>
+          </div>
+
+          <div class="dc-cta-row">
+            <span class="dc-btn pending">
+              <span aria-hidden="true">▶</span>
+              <span class="t-tr">GOOGLE PLAY'DE YAKINDA</span>
+              <span class="t-en">SOON ON GOOGLE PLAY</span>
+            </span>
+            <a class="dc-btn ghost" href="#features">
+              <span class="t-tr">ÖZELLİKLERE BAK</span>
+              <span class="t-en">SEE THE FEATURES</span>
+            </a>
+          </div>
+
+          <p class="dc-note">
+            <span class="t-tr">Sürüm 1.0.0 · kapalı test aşamasında · Android 8.0+ · masaüstü sürümü yakında</span>
+            <span class="t-en">Version 1.0.0 · in closed testing · Android 8.0+ · desktop version coming</span>
+          </p>
+        </div>
+
+        <div class="dc-device">
+          <img
+            src="../assets/draftcalc/shot-calculator.jpg"
+            width="540" height="1140" loading="eager"
+            data-label-tr="DraftCalc hesap makinesi ekranı"
+            data-label-en="The DraftCalc calculator screen"
+            alt="DraftCalc hesap makinesi ekranı"
+          />
+        </div>
+      </section>
+
+      <!-- Keypad colour strip, straight off the app's key rows -->
+      <div class="dc-keystrip" aria-hidden="true">
+        <span style="background: #f45d5d;"></span>
+        <span style="background: #389d8f;"></span>
+        <span style="background: #2f6ea5;"></span>
+        <span style="background: #fcd35f;"></span>
+        <span style="background: #c2410c;"></span>
+      </div>
+
+      <!-- FEATURES -->
+      <section class="wrap dc-section" id="features">
+        <div class="dc-section-head">
+          <p class="dc-eyebrow">
+            <span class="t-tr">// temel özellikler</span>
+            <span class="t-en">// core features</span>
+          </p>
+          <h2 class="t-tr">Ölçüyü ölçü olarak tutan bir hesap makinesi</h2>
+          <h2 class="t-en">A calculator that keeps a measurement a measurement</h2>
+          <p>
+            <span class="t-tr">
+              Her sonuç tam birim etiketiyle gelir; hangi değerin feet, hangisinin square inch
+              olduğunu aklınızda tutmanız gerekmez.
+            </span>
+            <span class="t-en">
+              Every result carries its full unit label, so you never have to remember which
+              number was feet and which was square inches.
+            </span>
+          </p>
+        </div>
+
+        <div class="dc-grid">
+          <article class="dc-feature">
+            <div class="ico" aria-hidden="true">📏</div>
+            <h3><span class="t-tr">Feet · Inch · Yard girişi</span><span class="t-en">Feet · inch · yard input</span></h3>
+            <p>
+              <span class="t-tr">
+                <code>5 FEET 3 1/2 INCH</code> biçiminde canlı ölçü oluşturun; son parçayı geri alın.
+              </span>
+              <span class="t-en">
+                Build a live <code>5 FEET 3 1/2 INCH</code> entry and undo the last part at any time.
+              </span>
+            </p>
+          </article>
+
+          <article class="dc-feature">
+            <div class="ico" aria-hidden="true">🔁</div>
+            <h3><span class="t-tr">Boyut döngüsü</span><span class="t-en">Dimension cycling</span></h3>
+            <p>
+              <span class="t-tr">
+                Aynı birim tuşu <code>INCH → SQUARE INCH → CUBIC INCH</code> arasında geçer.
+              </span>
+              <span class="t-en">
+                The same unit key cycles <code>INCH → SQUARE INCH → CUBIC INCH</code>.
+              </span>
+            </p>
+          </article>
+
+          <article class="dc-feature">
+            <div class="ico" aria-hidden="true">📐</div>
+            <h3><span class="t-tr">Alan ve hacim</span><span class="t-en">Area and volume</span></h3>
+            <p>
+              <span class="t-tr">
+                Alan ve hacim hesapları, sonuçlarda tam birim etiketleriyle birlikte.
+              </span>
+              <span class="t-en">
+                Area and volume calculations, with complete unit labels in the results.
+              </span>
+            </p>
+          </article>
+
+          <article class="dc-feature">
+            <div class="ico" aria-hidden="true">🔄</div>
+            <h3><span class="t-tr">Conv dönüşüm zinciri</span><span class="t-en">Conv conversion chain</span></h3>
+            <p>
+              <span class="t-tr">
+                <code>Conv</code> tuşuyla feet – inch – yard arasında zincirleme dönüşüm.
+              </span>
+              <span class="t-en">
+                Chain feet – inch – yard conversions with the <code>Conv</code> key.
+              </span>
+            </p>
+          </article>
+
+          <article class="dc-feature">
+            <div class="ico" aria-hidden="true">💾</div>
+            <h3><span class="t-tr">Hafıza işlemleri</span><span class="t-en">Memory operations</span></h3>
+            <p>
+              <span class="t-tr">
+                Store, Rcl, M+, M− ve MC; ekrandaki M göstergesi hafızanın dolu olduğunu söyler.
+              </span>
+              <span class="t-en">
+                Store, Rcl, M+, M− and MC, with an on-screen M indicator when memory is in use.
+              </span>
+            </p>
+          </article>
+
+          <article class="dc-feature">
+            <div class="ico" aria-hidden="true">🧾</div>
+            <h3><span class="t-tr">Tape / geçmiş</span><span class="t-en">Tape / history</span></h3>
+            <p>
+              <span class="t-tr">
+                Yapılan hesaplar kaydedilir; önceki sonuçları yeniden kullanabilirsiniz.
+              </span>
+              <span class="t-en">
+                Calculations are kept on tape so earlier results can be reused.
+              </span>
+            </p>
+          </article>
+
+          <article class="dc-feature">
+            <div class="ico" aria-hidden="true">⚙️</div>
+            <h3><span class="t-tr">Ayarlanabilir hassasiyet</span><span class="t-en">Adjustable precision</span></h3>
+            <p>
+              <span class="t-tr">
+                Kesir hassasiyeti 1/2 – 1/64; normal ve mühendislik ondalık hanesi 1 – 6.
+              </span>
+              <span class="t-en">
+                Fraction precision from 1/2 to 1/64; normal and engineering decimals from 1 to 6.
+              </span>
+            </p>
+          </article>
+
+          <article class="dc-feature">
+            <div class="ico" aria-hidden="true">✨</div>
+            <h3><span class="t-tr">Aero Glass teması</span><span class="t-en">Aero Glass theme</span></h3>
+            <p>
+              <span class="t-tr">
+                Renklerini koruyan parlak cam tuşlar, yansıma ve derinlik; koyu tema ve Android
+                haptic geri bildirimiyle birlikte.
+              </span>
+              <span class="t-en">
+                Glossy glass keys that keep their colour, with reflections and depth, alongside
+                the dark theme and Android haptic feedback.
+              </span>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- PRO -->
+      <section class="wrap dc-section" id="pro">
+        <div class="dc-pro">
+          <div class="dc-pro-head">
+            <span class="pro-chip" style="font-family: 'Roboto Mono', monospace; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; color: #241a00; background: #fcd35f; border-radius: 999px; padding: 3px 10px;">PRO</span>
+            <h2 class="t-tr">Sahanın geri kalanı</h2>
+            <h2 class="t-en">The rest of the job site</h2>
+          </div>
+          <p style="margin-top: 0.7rem; color: var(--dc-sub); max-width: 46rem;">
+            <span class="t-tr">
+              Pro kilidi açıldığında hesap makinesi, günlük işin tamamını kapsayan
+              mühendislik modüllerine dönüşür.
+            </span>
+            <span class="t-en">
+              With the Pro unlock the calculator turns into the engineering modules that cover
+              the whole working day.
+            </span>
+          </p>
+
+          <ul class="dc-pro-list">
+            <li>
+              <strong><span class="t-tr">Çatı &amp; mertek</span><span class="t-en">Roof &amp; rafters</span></strong>
+              <span class="t-tr">Eğim, mertek boyu ve kesim açıları.</span>
+              <span class="t-en">Pitch, rafter length and cut angles.</span>
+            </li>
+            <li>
+              <strong><span class="t-tr">Merdiven</span><span class="t-en">Stairs</span></strong>
+              <span class="t-tr">Basamak sayısı, rıht ve basamak genişliği.</span>
+              <span class="t-en">Number of steps, riser and tread sizing.</span>
+            </li>
+            <li>
+              <strong><span class="t-tr">Metraj</span><span class="t-en">Take-off</span></strong>
+              <span class="t-tr">Malzeme miktarlarını kalem kalem çıkarın.</span>
+              <span class="t-en">Work material quantities out line by line.</span>
+            </li>
+            <li>
+              <strong><span class="t-tr">Maliyet</span><span class="t-en">Cost</span></strong>
+              <span class="t-tr">Birim fiyatlarla toplam maliyet.</span>
+              <span class="t-en">Totals from unit prices.</span>
+            </li>
+            <li>
+              <strong><span class="t-tr">PDF &amp; CSV teklif</span><span class="t-en">PDF &amp; CSV quote</span></strong>
+              <span class="t-tr">Hesabı teklif olarak dışa aktarın.</span>
+              <span class="t-en">Export the calculation as a quote.</span>
+            </li>
+            <li>
+              <strong><span class="t-tr">Türkçe &amp; İngilizce</span><span class="t-en">Turkish &amp; English</span></strong>
+              <span class="t-tr">Uygulama arayüzü ve çıktılar iki dilde.</span>
+              <span class="t-en">The interface and the exports in both languages.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SCREENSHOTS -->
+      <section class="wrap dc-section" id="screens">
+        <div class="dc-section-head">
+          <p class="dc-eyebrow">
+            <span class="t-tr">// ekranlar</span>
+            <span class="t-en">// screens</span>
+          </p>
+          <h2 class="t-tr">Uygulamadan görüntüler</h2>
+          <h2 class="t-en">Straight from the app</h2>
+        </div>
+
+        <div class="dc-shots">
+          <div class="dc-shot">
+            <figure>
+              <img src="../assets/draftcalc/shot-calculator.jpg" alt="" width="540" height="1140" loading="lazy" />
+              <figcaption>
+                <span class="t-tr">Hesap makinesi</span>
+                <span class="t-en">Calculator</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="dc-shot">
+            <figure>
+              <img src="../assets/draftcalc/shot-roof.jpg" alt="" width="540" height="1140" loading="lazy" />
+              <figcaption>
+                <span class="t-tr">Çatı &amp; mertek</span>
+                <span class="t-en">Roof &amp; rafters</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="dc-shot">
+            <figure>
+              <img src="../assets/draftcalc/shot-stairs.jpg" alt="" width="540" height="1140" loading="lazy" />
+              <figcaption>
+                <span class="t-tr">Merdiven</span>
+                <span class="t-en">Stairs</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="dc-shot">
+            <figure>
+              <img src="../assets/draftcalc/shot-takeoff.jpg" alt="" width="540" height="1140" loading="lazy" />
+              <figcaption>
+                <span class="t-tr">Metraj &amp; maliyet</span>
+                <span class="t-en">Take-off &amp; cost</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLATFORMS -->
+      <section class="wrap dc-section" id="platforms">
+        <div class="dc-section-head">
+          <p class="dc-eyebrow">
+            <span class="t-tr">// platformlar</span>
+            <span class="t-en">// platforms</span>
+          </p>
+          <h2 class="t-tr">Önce Android, ardından masaüstü</h2>
+          <h2 class="t-en">Android first, desktop next</h2>
+        </div>
+
+        <div class="dc-split single">
+          <div class="dc-panel">
+            <h3><span class="t-tr">Sürüm bilgileri</span><span class="t-en">Release details</span></h3>
+            <ul class="dc-specs">
+              <li>
+                <span class="t-tr">Android sürümü</span><span class="t-en">Android version</span>
+                <span class="val">v1.0.0</span>
+              </li>
+              <li>
+                <span class="t-tr">Masaüstü sürümü</span><span class="t-en">Desktop version</span>
+                <span class="val t-tr">Yakında</span>
+                <span class="val t-en">Coming</span>
+              </li>
+              <li>
+                <span class="t-tr">En düşük Android</span><span class="t-en">Minimum Android</span>
+                <span class="val">8.0+ (API 26)</span>
+              </li>
+              <li>
+                <span class="t-tr">Durum</span><span class="t-en">Status</span>
+                <span class="val t-tr">Kapalı test</span>
+                <span class="val t-en">Closed testing</span>
+              </li>
+            </ul>
+            <p class="dc-keys-note">
+              <span class="t-tr">
+                Masaüstü sürümü aynı hesaplama motorunu kullanır; geniş ekrana göre yerleşen
+                arayüzüyle gelir.
+              </span>
+              <span class="t-en">
+                The desktop version runs the same calculation engine, with a layout made for a
+                wide screen.
+              </span>
+            </p>
+          </div>
+
+          <!-- The keyboard-shortcut panel goes here once the desktop version ships.
+               Its styles (.dc-keys, kbd) are kept in style.css for that. -->
+        </div>
+      </section>
+
+      <!-- PRIVACY -->
+      <section class="wrap dc-section">
+        <div class="dc-privacy">
+          <p>
+            <span class="t-tr">
+              <strong>Veriniz cihazınızda kalır.</strong> DraftCalc hesap açmanızı istemez,
+              analitik SDK'sı veya reklam izleyicisi içermez; hesaplar, ayarlar ve geçmiş
+              yalnızca cihazda tutulur.
+            </span>
+            <span class="t-en">
+              <strong>Your data stays on your device.</strong> DraftCalc asks for no account and
+              ships no analytics SDK or ad tracker; calculations, settings and history stay on
+              the device.
+            </span>
+          </p>
+          <div class="links">
+            <a class="dc-btn ghost" href="privacy/">
+              <span class="t-tr">Gizlilik Politikası</span>
+              <span class="t-en">Privacy Policy</span>
+            </a>
+            <a class="dc-btn ghost" href="terms/">
+              <span class="t-tr">Hizmet Şartları</span>
+              <span class="t-en">Terms of Service</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- DESKTOP VERSION -->
+      <section class="wrap dc-section" id="desktop">
+        <div class="dc-desktop">
+          <div class="dc-desktop-copy">
+            <span class="dc-status">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="t-tr">YAKINDA PC'DE</span>
+              <span class="t-en">SOON ON PC</span>
+            </span>
+            <h2 class="t-tr">Aynı hesap makinesi, masaüstünde</h2>
+            <h2 class="t-en">The same calculator, on the desktop</h2>
+            <p>
+              <span class="t-tr">
+                DraftCalc'in masaüstü sürümü yolda. Geniş ekranda tuş takımı sağa geçer, ekran
+                sola; Android sürümüyle aynı hesaplama motorunu kullanır.
+              </span>
+              <span class="t-en">
+                The desktop version of DraftCalc is on the way. On a wide screen the keypad moves
+                to the right and the display to the left, running the same calculation engine as
+                the Android version.
+              </span>
+            </p>
+            <ul class="dc-specs">
+              <li>
+                <span class="t-tr">Platform</span><span class="t-en">Platform</span>
+                <span class="val t-tr">Masaüstü</span>
+                <span class="val t-en">Desktop</span>
+              </li>
+              <li>
+                <span class="t-tr">Arayüz</span><span class="t-en">Interface</span>
+                <span class="val t-tr">Geniş ekran yerleşimi</span>
+                <span class="val t-en">Wide-screen layout</span>
+              </li>
+              <li>
+                <span class="t-tr">Durum</span><span class="t-en">Status</span>
+                <span class="val t-tr">Yakında</span>
+                <span class="val t-en">Soon</span>
+              </li>
+            </ul>
+          </div>
+
+          <figure class="dc-window">
+            <div class="dc-window-bar" aria-hidden="true">
+              <span class="dot red"></span>
+              <span class="dot amber"></span>
+              <span class="dot green"></span>
+              <span class="dc-window-title">DraftCalc</span>
+            </div>
+            <img
+              src="../assets/draftcalc/shot-desktop.jpg"
+              width="527" height="333" loading="lazy"
+              data-label-tr="DraftCalc masaüstü sürümü: solda ekran, sağda tuş takımı"
+              data-label-en="The DraftCalc desktop build: display on the left, keypad on the right"
+              alt="DraftCalc masaüstü sürümü: solda ekran, sağda tuş takımı"
+            />
+            <figcaption>
+              <span class="t-tr">Masaüstü yerleşimi · yakında</span>
+              <span class="t-en">Desktop layout · coming soon</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <footer class="dc-footer">
+          <span>
+            <span class="t-tr">© 2026 Kadir Öztürk · DraftCalc, bir GloriousApps uygulamasıdır.</span>
+            <span class="t-en">© 2026 Kadir Öztürk · DraftCalc is a GloriousApps app.</span>
+          </span>
+          <nav>
+            <a href="../">
+              <span class="t-tr">Tüm Uygulamalar</span>
+              <span class="t-en">All Apps</span>
+            </a>
+            <span>•</span>
+            <a href="../android/">Android &amp; HyperOS</a>
+            <span>•</span>
+            <a href="privacy/"><span class="t-tr">Gizlilik</span><span class="t-en">Privacy</span></a>
+            <span>•</span>
+            <a href="terms/"><span class="t-tr">Şartlar</span><span class="t-en">Terms</span></a>
+            <span>•</span>
+            <a href="mailto:admin@gloriousapps.tech">admin@gloriousapps.tech</a>
+          </nav>
+        </footer>
+      </div>
+    </main>
+
+    <script src="../i18n.js" defer></script>
+  </body>
+</html>

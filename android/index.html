@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="GloriousApps // Xiaomi HyperOS için tema stüdyosu ve sistem hareketleri modülü. Kaynak kodu GitHub'da açık." />
+    <meta name="author" content="Kadir Öztürk" />
+    <meta name="theme-color" content="#060911" />
+    <title>GloriousApps // Android &amp; HyperOS Tooling Lab</title>
+
+    <link rel="canonical" href="https://gloriousapps.tech/android/" />
+
+    <!-- Link önizlemeleri (Telegram, X, WhatsApp, Discord) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="GloriousApps" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:url" content="https://gloriousapps.tech/android/" />
+    <meta property="og:title" content="GloriousApps // Android &amp; HyperOS Tooling Lab" />
+    <meta property="og:description" content="HyperOS tema stüdyosu ve sistem hareketleri modülü. Reklamsız ve telemetrisiz." />
+    <meta property="og:image" content="https://gloriousapps.tech/assets/glorious-apps-hero.png" />
+    <meta property="og:image:alt" content="GloriousApps" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GloriousApps // Android &amp; HyperOS Tooling Lab" />
+    <meta name="twitter:description" content="HyperOS tema stüdyosu ve sistem hareketleri modülü." />
+    <meta name="twitter:image" content="https://gloriousapps.tech/assets/glorious-apps-hero.png" />
+
+    <!-- SVG önce: vektör favicon, PNG yalnızca desteklemeyen tarayıcılar için -->
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="icon" type="image/png" href="../favicon.png" />
+    <link rel="apple-touch-icon" href="../favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../tech-workspace.css" />
+    <link rel="stylesheet" href="../components.css" />
+    <link rel="stylesheet" href="../i18n.css" />
+
+    <script>
+      (function () {
+        var lang = 'tr';
+        try {
+          var stored = localStorage.getItem('gloriousapps-lang');
+          if (stored === 'tr' || stored === 'en') lang = stored;
+        } catch (e) {}
+        document.documentElement.setAttribute('data-lang', lang);
+        document.documentElement.setAttribute('lang', lang);
+      })();
+    </script>
+  </head>
+  <body
+    data-doc-tr="GloriousApps // Android &amp; HyperOS Tooling Lab"
+    data-doc-en="GloriousApps // Android &amp; HyperOS Tooling Lab"
+  >
+    <div class="scanline-layer" aria-hidden="true"></div>
+
+    <!-- Top Telemetry & Status Bar -->
+    <aside class="telemetry-ticker" aria-hidden="true">
+      <div class="ticker-left">
+        <span class="status-badge">
+          <span class="status-pulse"></span>
+          <span class="t-tr">02 MODÜL YAYINDA</span>
+          <span class="t-en">02 MODULES LIVE</span>
+        </span>
+        <span class="ticker-coords t-tr">KONUM: İSTANBUL (TR)</span>
+        <span class="ticker-coords t-en">LOCATION: ISTANBUL (TR)</span>
+        <span class="ticker-coords t-tr">HEDEF: HYPEROS 3 / ANDROID 8.0+ (MODÜLE GÖRE)</span>
+        <span class="ticker-coords t-en">TARGET: HYPEROS 3 / ANDROID 8.0+ (PER MODULE)</span>
+      </div>
+      <div class="ticker-right">
+        <span class="ticker-coords t-tr">KAYNAK: GITHUB.COM/GLORIOUSAPPS</span>
+        <span class="ticker-coords t-en">SOURCE: GITHUB.COM/GLORIOUSAPPS</span>
+        <span class="ticker-coords">HOST: GLORIOUSAPPS.TECH</span>
+      </div>
+    </aside>
+
+    <!-- Main Navigation Header -->
+    <header class="site-header">
+      <a class="brand" href="#top" data-label-tr="GloriousApps Ana Sayfa" data-label-en="GloriousApps home" aria-label="GloriousApps Ana Sayfa">
+        <div class="brand-logo-wrap">
+          <img class="brand-logo" src="../assets/glorious-g-logo.png" alt="" width="36" height="36" />
+        </div>
+        <span>GloriousApps</span>
+        <span class="brand-badge">TOOLING LAB</span>
+      </a>
+
+      <nav data-label-tr="Ana Navigasyon" data-label-en="Main navigation" aria-label="Ana Navigasyon">
+        <ul class="nav-menu">
+          <li>
+            <a href="#apps"><span class="nav-idx">[01]</span>
+              <span class="t-tr">MODÜLLER</span><span class="t-en">MODULES</span>
+            </a>
+          </li>
+          <li>
+            <a href="#architecture"><span class="nav-idx">[02]</span>
+              <span class="t-tr">MİMARİ</span><span class="t-en">ARCHITECTURE</span>
+            </a>
+          </li>
+          <li>
+            <a href="#connect"><span class="nav-idx">[03]</span>
+              <span class="t-tr">KONSOL</span><span class="t-en">CONSOLE</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-action">
+        <div class="lang-switch" role="group" data-label-tr="Dil seçimi" data-label-en="Language selection" aria-label="Dil seçimi">
+          <button type="button" data-lang-set="tr" aria-pressed="true">TR</button>
+          <button type="button" data-lang-set="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn-gateway" href="../">
+          <span aria-hidden="true">←</span>
+          <span class="t-tr">TÜM UYGULAMALAR</span>
+          <span class="t-en">ALL APPS</span>
+        </a>
+        <a class="btn-terminal" href="#connect">
+          <span>&gt;_</span>
+          <span class="t-tr">İLETİŞİME GEÇ ↓</span>
+          <span class="t-en">GET IN TOUCH ↓</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO WORKBENCH SECTION -->
+      <section class="hero-workbench">
+        <div class="hero-content corner-bracket">
+          <p class="hero-sys-tag">SYSTEM SPEC // ANDROID &amp; HYPEROS TOOLING ENGINE</p>
+          <h1 class="hero-title t-tr">
+            Android Deneyimini
+            <span class="neon-text">Sistem Düzeyinde</span>
+            Yönetin.
+          </h1>
+          <h1 class="hero-title t-en">
+            Run Android
+            <span class="neon-text">At System Level</span>
+            On Your Terms.
+          </h1>
+          <p class="hero-desc">
+            <span class="t-tr">
+              Xiaomi HyperOS ve Android ekosistemindeki kısıtlamaları kaldıran, performans odaklı ve güvenli sistem modülleri. Shizuku API ve Root desteğiyle tam sistem kontrolü.
+            </span>
+            <span class="t-en">
+              Performance-focused, safe system modules that lift the restrictions in the Xiaomi HyperOS and Android ecosystem. Full system control through the Shizuku API and Root.
+            </span>
+          </p>
+
+          <div class="hero-tech-pills">
+            <span class="tech-tag highlight">⚡ MTZ STUDIO v5.6.0</span>
+            <span class="tech-tag">ROOT / SHIZUKU / SHEVERY</span>
+            <span class="tech-tag t-tr">LSPOSED MODÜLÜ</span>
+            <span class="tech-tag t-en">LSPOSED MODULE</span>
+            <span class="tech-tag">ANDROID 8.0+</span>
+          </div>
+
+          <div class="hero-cta-group">
+            <a class="btn-primary" href="#apps">
+              <span>⚡</span>
+              <span class="t-tr">AKTİF MODÜLLERİ AÇ ↓</span>
+              <span class="t-en">OPEN THE LIVE MODULES ↓</span>
+            </a>
+            <a class="btn-secondary" href="https://github.com/GloriousApps" target="_blank" rel="noreferrer">
+              <span>⌘</span>
+              <span class="t-tr">GITHUB ORGANİZASYONU ↗</span>
+              <span class="t-en">GITHUB ORGANISATION ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE TERMINAL CONSOLE -->
+        <div
+          class="hero-console-box"
+          role="img"
+          data-label-tr="Sistem terminali görselleştirmesi: MTZ Studio ve Gestures Activator modüllerinin durumu."
+          data-label-en="System terminal visualisation: the status of the MTZ Studio and Gestures Activator modules."
+          aria-label="Sistem terminali görselleştirmesi: MTZ Studio ve Gestures Activator modüllerinin durumu."
+        >
+          <div class="console-header">
+            <div class="console-dots">
+              <span class="console-dot red"></span>
+              <span class="console-dot yellow"></span>
+              <span class="console-dot green"></span>
+            </div>
+            <span class="console-title">gloriousapps@system-shell: ~ (bash)</span>
+            <span class="console-title">PORT: 4173</span>
+          </div>
+          <div class="console-body" aria-hidden="true">
+            <div class="console-line">
+              <span class="console-prompt">&gt;</span>
+              <span class="console-cmd">gloriousapps --module HyperOS-MTZ-Studio --version</span>
+            </div>
+            <div class="console-output success">
+              [RELEASE] MTZ Theme Workspace v5.6.0
+            </div>
+            <div class="console-output">
+              ├─ Requires: Android 8.0+ (API 26) · Root, Shizuku or Shevery
+            </div>
+            <div class="console-output">
+              └─ Features: MTZ import, BAK converter, theme composer, translator
+            </div>
+            <div class="console-line" style="margin-top: 8px;">
+              <span class="console-prompt">&gt;</span>
+              <span class="console-cmd">gloriousapps --module Gestures-Activator --check</span>
+            </div>
+            <div class="console-output cyan">
+              [REQUIRED] Root + Vector/LSPosed (libxposed API 102) + WRITE_SECURE_SETTINGS
+            </div>
+            <div class="console-output success">
+              [TARGET] HyperOS 3 / Android 16 · min Android 15 (API 35)
+            </div>
+            <div class="console-line" style="margin-top: 10px;">
+              <span class="console-prompt">&gt;</span>
+              <span class="console-cmd">gloriousapps-workspace --status</span>
+              <span class="console-cursor"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIVE METRICS & SPECS STRIP -->
+      <section class="metrics-strip" id="telemetry">
+        <div class="metric-item">
+          <div class="metric-val">HyperOS <span class="accent">3</span></div>
+          <div class="metric-label">
+            <span class="t-tr">Gestures Activator'ın test edildiği hedef</span>
+            <span class="t-en">The target Gestures Activator is tested against</span>
+          </div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">Android <span class="accent">8.0+</span></div>
+          <div class="metric-label">
+            <span class="t-tr">MTZ Studio en düşük sürüm (API 26)</span>
+            <span class="t-en">MTZ Studio minimum version (API 26)</span>
+          </div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">02 <span class="accent t-tr">MODÜL</span><span class="accent t-en">MODULES</span></div>
+          <div class="metric-label">
+            <span class="t-tr">Bu bölümde yayında olan araçlar</span>
+            <span class="t-en">Tools live in this section</span>
+          </div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">Apache <span class="accent">2.0</span></div>
+          <div class="metric-label">
+            <a class="metric-link" href="https://github.com/GloriousApps/HyperOS-Gestures-Activator/blob/main/LICENSE" target="_blank" rel="noreferrer">
+              <span class="t-tr">Gestures Activator lisansı ↗</span>
+              <span class="t-en">Gestures Activator licence ↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULES WORKSPACE GRID -->
+      <section class="modules-section" id="apps">
+        <div class="section-hud-header">
+          <div>
+            <p class="section-label">
+              <span>//</span>
+              <span class="t-tr">AKTİF SİSTEM MODÜLLERİ</span>
+              <span class="t-en">LIVE SYSTEM MODULES</span>
+            </p>
+            <h2 class="section-heading-title">
+              <span class="t-tr">Doğrudan İşe Yarayan Araçlar</span>
+              <span class="t-en">Tools That Do The Job</span>
+            </h2>
+          </div>
+          <div class="section-hud-counter">MOD_COUNT: 02 // ALL_VERIFIED</div>
+        </div>
+
+        <div class="module-grid">
+          <!-- CARD 01: MTZ STUDIO -->
+          <article class="module-card featured">
+            <div class="card-topbar">
+              <span class="module-id">01 // THEME STUDIO</span>
+              <span class="module-status stable">● STABLE v5.6.0</span>
+            </div>
+            <div class="card-visual-area">
+              <img class="card-icon-img mtz-banner" src="../assets/mtz-studio-banner.png" alt="HyperOS MTZ Studio" width="390" height="128" loading="lazy" />
+            </div>
+            <div class="card-content">
+              <div class="card-badge-row">
+                <span class="micro-badge cyan t-tr">v5.6.0 SÜRÜMÜ</span>
+                <span class="micro-badge cyan t-en">VERSION v5.6.0</span>
+                <span class="micro-badge">ROOT / SHIZUKU / SHEVERY</span>
+                <span class="micro-badge">HYPEROS NATIVE</span>
+              </div>
+              <h3 class="card-title">HyperOS MTZ Studio</h3>
+              <p class="card-desc">
+                <span class="t-tr">
+                  MTZ temalarını içe aktarın, Xiaomi Temalar yedeklerini (.bak) MTZ'ye çevirin, tema metinlerini çevirin ve kilit ekranı, simge, yazı tipi gibi bileşenleri birleştirerek yeni tema oluşturun. Root yoksa Shizuku veya Shevery ile çalışır.
+                </span>
+                <span class="t-en">
+                  Import MTZ themes, convert Xiaomi Themes backups (.bak) to MTZ, translate theme strings, and compose a new theme from parts such as the lock screen, icons and fonts. Without Root it runs through Shizuku or Shevery.
+                </span>
+              </p>
+              <ul class="card-specs-list">
+                <li>
+                  <span class="t-tr">GEREKSİNİM</span><span class="t-en">REQUIRES</span>
+                  <span class="val">Android 8.0+ (API 26)</span>
+                </li>
+                <li>
+                  <span class="t-tr">ERİŞİM</span><span class="t-en">ACCESS</span>
+                  <span class="val">Root · Shizuku · Shevery</span>
+                </li>
+                <li>
+                  <span class="t-tr">DAĞITIM</span><span class="t-en">DISTRIBUTION</span>
+                  <span class="val">GitHub Releases</span>
+                </li>
+              </ul>
+              <a class="card-action-btn" href="https://github.com/GloriousApps/HyperOS-MTZ-Studio/releases/latest" target="_blank" rel="noreferrer">
+                <span class="t-tr">KAYNAK KOD &amp; İNDİR (v5.6.0)</span>
+                <span class="t-en">SOURCE &amp; DOWNLOAD (v5.6.0)</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- CARD 02: GESTURES ACTIVATOR -->
+          <article class="module-card featured">
+            <div class="card-topbar">
+              <span class="module-id">02 // SYSTEM INJECTOR</span>
+              <span class="module-status stable">● STABLE v1.2.0</span>
+            </div>
+            <div class="card-visual-area">
+              <img class="card-icon-img" src="../assets/gestures-activator-icon.png" alt="HyperOS Gestures Activator" width="96" height="96" loading="lazy" />
+            </div>
+            <div class="card-content">
+              <div class="card-badge-row">
+                <span class="micro-badge amber">ROOT + LSPOSED</span>
+                <span class="micro-badge cyan">SYSTEM HOOK</span>
+                <span class="micro-badge t-tr">TAM EKRAN</span>
+                <span class="micro-badge t-en">FULL SCREEN</span>
+              </div>
+              <h3 class="card-title">HyperOS Gestures Activator</h3>
+              <p class="card-desc">
+                <span class="t-tr">
+                  HyperOS 3'ün yerel tam ekran hareketlerini üçüncü taraf başlatıcılarda korur. Sahte dokunma yerine SystemUI ve Xiaomi'nin kendi hareket motorunu kullanır; geri, ana ekran, son uygulamalar ve hızlı geçiş çalışmaya devam eder.
+                </span>
+                <span class="t-en">
+                  Keeps HyperOS 3's native full-screen gestures working under third-party launchers. Instead of synthetic taps it drives SystemUI and Xiaomi's own gesture engine, so back, home, recents and quick switch keep working.
+                </span>
+              </p>
+              <ul class="card-specs-list">
+                <li>
+                  <span class="t-tr">GEREKSİNİM</span><span class="t-en">REQUIRES</span>
+                  <span class="val">Android 15+ (API 35)</span>
+                </li>
+                <li>
+                  <span class="t-tr">UYUMLULUK</span><span class="t-en">COMPATIBILITY</span>
+                  <span class="val">HyperOS 3 / Android 16</span>
+                </li>
+                <li>
+                  <span class="t-tr">ENTEGRASYON</span><span class="t-en">INTEGRATION</span>
+                  <span class="val" style="color: var(--neon-amber);">Root + Vector/LSPosed</span>
+                </li>
+              </ul>
+              <a class="card-action-btn" href="https://github.com/GloriousApps/HyperOS-Gestures-Activator" target="_blank" rel="noreferrer">
+                <span class="t-tr">KAYNAK KOD &amp; İNDİR</span>
+                <span class="t-en">SOURCE &amp; DOWNLOAD</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SYSTEM ARCHITECTURE & STANDARDS SECTION -->
+      <section class="architecture-section" id="architecture">
+        <div class="section-hud-header">
+          <div>
+            <p class="section-label">
+              <span>//</span>
+              <span class="t-tr">SİSTEM MİMARİSİ</span>
+              <span class="t-en">SYSTEM ARCHITECTURE</span>
+            </p>
+            <h2 class="section-heading-title">
+              <span class="t-tr">Mühendislik Standartları &amp; İlkeler</span>
+              <span class="t-en">Engineering Standards &amp; Principles</span>
+            </h2>
+          </div>
+          <div class="section-hud-counter">SPEC_VER: 2026.11</div>
+        </div>
+
+        <div class="arch-grid">
+          <div class="arch-item">
+            <p class="arch-num">PROTOCOL_01</p>
+            <h3 class="arch-title t-tr">⚡ Ayrıcalıklı Sistem Müdahalesi</h3>
+            <h3 class="arch-title t-en">⚡ Privileged System Access</h3>
+            <p class="arch-desc">
+              <span class="t-tr">
+                Modülün gereksinimine göre Shizuku ADB ayrıcalıkları veya Root (Magisk, KernelSU, APatch) altyapısıyla derin sistem entegrasyonu.
+              </span>
+              <span class="t-en">
+                Deep system integration through Shizuku ADB privileges or Root (Magisk, KernelSU, APatch), depending on what the module needs.
+              </span>
+            </p>
+          </div>
+
+          <div class="arch-item">
+            <p class="arch-num">PROTOCOL_02</p>
+            <h3 class="arch-title t-tr">🛡️ Sıfır Arka Plan Bloatware</h3>
+            <h3 class="arch-title t-en">🛡️ Zero Background Bloat</h3>
+            <p class="arch-desc">
+              <span class="t-tr">
+                Gereksiz arka plan servisleri, uykuyu bölen wake-lock'lar ve telemetri izleyicileri barındırmaz. Saf pil ve kaynak tasarrufu.
+              </span>
+              <span class="t-en">
+                No needless background services, no sleep-breaking wake locks, no telemetry trackers. Plain battery and resource savings.
+              </span>
+            </p>
+          </div>
+
+          <div class="arch-item">
+            <p class="arch-num">PROTOCOL_03</p>
+            <h3 class="arch-title t-tr">🔧 Cihazda Kalan Veri</h3>
+            <h3 class="arch-title t-en">🔧 Data That Stays On Device</h3>
+            <p class="arch-desc">
+              <span class="t-tr">
+                Hesaplar, ayarlar ve geçmiş yalnızca cihazda tutulur. Hesap açma zorunluluğu, analitik SDK&rsquo;sı veya reklam izleyicisi yoktur.
+              </span>
+              <span class="t-en">
+                Settings and history stay on the device. No account requirement, no analytics SDK, no ad tracker.
+              </span>
+            </p>
+          </div>
+
+          <div class="arch-item">
+            <p class="arch-num">PROTOCOL_04</p>
+            <h3 class="arch-title t-tr">🌐 Denetlenebilir Kaynak</h3>
+            <h3 class="arch-title t-en">🌐 Auditable Source</h3>
+            <p class="arch-desc">
+              <span class="t-tr">
+                Sistem araçlarının kaynak kodu
+                <a href="https://github.com/GloriousApps" target="_blank" rel="noreferrer">GitHub&rsquo;da herkese açık</a>;
+                sürümler imzalı APK ve SHA-256 özetiyle yayımlanır. Gestures Activator
+                <a href="https://github.com/GloriousApps/HyperOS-Gestures-Activator/blob/main/LICENSE" target="_blank" rel="noreferrer">Apache 2.0</a>
+                ile lisanslıdır.
+              </span>
+              <span class="t-en">
+                The source of the system tools is
+                <a href="https://github.com/GloriousApps" target="_blank" rel="noreferrer">public on GitHub</a>;
+                releases ship as signed APKs with a SHA-256 digest. Gestures Activator is licensed under
+                <a href="https://github.com/GloriousApps/HyperOS-Gestures-Activator/blob/main/LICENSE" target="_blank" rel="noreferrer">Apache 2.0</a>.
+              </span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEVELOPER TERMINAL & CONNECT CONSOLE -->
+      <section class="connect-section" id="connect">
+        <div class="terminal-connect-card">
+          <div class="terminal-top">
+            <span>gloriousapps@system-core: ~ // CONNECT CONSOLE</span>
+            <span>STATUS: READY_FOR_COMMANDS</span>
+          </div>
+          <div class="terminal-content-grid">
+            <div class="terminal-prompt-area">
+              <h2 class="t-tr">Topluluğa Katıl &amp; Geliştiriciyle İletişime Geç</h2>
+              <h2 class="t-en">Join The Community &amp; Reach The Developer</h2>
+              <p>
+                <span class="t-tr">
+                  HyperOS araçları hakkında geri bildirim vermek, hata raporlamak veya yeni modül önerisinde bulunmak için doğrudan kanallarımıza ulaşabilirsiniz.
+                </span>
+                <span class="t-en">
+                  To send feedback on the HyperOS tools, report a bug or suggest a new module, reach us directly on these channels.
+                </span>
+              </p>
+              <div class="terminal-snippet">
+                <code>$ git clone https://github.com/GloriousApps/HyperOS-MTZ-Studio.git</code>
+                <span style="color: var(--text-dim); font-size: 0.7rem;">[READ-ONLY]</span>
+              </div>
+            </div>
+            <div class="connect-buttons">
+              <a class="btn-connect telegram" href="https://t.me/Glorioustr" target="_blank" rel="noreferrer">
+                <span class="t-tr">💬 TELEGRAM İLETİŞİM</span>
+                <span class="t-en">💬 TELEGRAM</span>
+                <span>@Glorioustr ↗</span>
+              </a>
+              <a class="btn-connect" href="https://github.com/GloriousApps" target="_blank" rel="noreferrer">
+                <span>🐙 GITHUB REPOSITORIES</span>
+                <span>@GloriousApps ↗</span>
+              </a>
+              <a class="btn-connect" href="mailto:admin@gloriousapps.tech">
+                <span class="t-tr">✉️ DOĞRUDAN E-POSTA</span>
+                <span class="t-en">✉️ DIRECT EMAIL</span>
+                <span>admin@gloriousapps.tech ↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-left">
+        <a href="#top">GloriousApps // Tooling Lab</a>
+        <span>•</span>
+        <span class="t-tr">© 2026 Kadir Öztürk. Tüm hakları saklıdır.</span>
+        <span class="t-en">© 2026 Kadir Öztürk. All rights reserved.</span>
+      </div>
+      <div class="footer-links">
+        <a href="../">
+          <span class="t-tr">Tüm Uygulamalar</span>
+          <span class="t-en">All Apps</span>
+        </a>
+        <span>•</span>
+        <a href="#apps">
+          <span class="t-tr">Modüller</span>
+          <span class="t-en">Modules</span>
+        </a>
+        <span>•</span>
+        <a href="#top">
+          <span class="t-tr">Başa Dön ↑</span>
+          <span class="t-en">Back To Top ↑</span>
+        </a>
+      </div>
+    </footer>
+
+    <script src="../i18n.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,61 @@
+/* ==========================================================================
+   GLORIOUSAPPS // LANGUAGE LAYER
+   Shared by the entry gateway, the Android & HyperOS site and the DraftCalc
+   site. Both language variants ship in the markup; only one is shown. The
+   active variant keeps its natural display value, so this layer never has to
+   know whether a block is flex, grid or inline.
+   ========================================================================== */
+
+html[data-lang="tr"] .t-en,
+html[data-lang="en"] .t-tr {
+  display: none !important;
+}
+
+/* Until the inline head script runs, no language is set; show Turkish so the
+   page is never blank if scripting is disabled entirely. */
+html:not([data-lang]) .t-en {
+  display: none !important;
+}
+
+/* --- Language switch ------------------------------------------------------ */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--lang-border, rgba(148, 163, 184, 0.3));
+  border-radius: 999px;
+  background: var(--lang-bg, rgba(10, 15, 29, 0.6));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.lang-switch button {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--lang-ink, #94a3b8);
+  background: transparent;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.lang-switch button:hover {
+  color: var(--lang-ink-active, #f8fafc);
+}
+
+.lang-switch button:focus-visible {
+  outline: 2px solid var(--lang-accent, #00f2fe);
+  outline-offset: 2px;
+}
+
+html[data-lang="tr"] .lang-switch button[data-lang-set="tr"],
+html[data-lang="en"] .lang-switch button[data-lang-set="en"] {
+  color: var(--lang-ink-active, #060911);
+  background: var(--lang-accent, #00f2fe);
+}
