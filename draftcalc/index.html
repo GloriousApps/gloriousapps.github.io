@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="DraftCalc — feet, inch ve kesirlerle çalışan ölçü ve mühendislik hesap makinesi. Alan, hacim, çatı, merdiven, metraj ve maliyet. Android'de; masaüstü sürümü yakında." />
+    <meta name="description" content="DraftCalc — feet, inch, kesir ve metrik ölçülerle çalışan ölçü ve mühendislik hesap makinesi. Karışık birim aritmetiği, işler, çatı, merdiven, metraj, kesim listesi, maliyet ve teklif çıktısı. Android'de kapalı test; masaüstü sürümü yakında." />
     <meta name="author" content="Kadir Öztürk" />
     <meta name="theme-color" content="#1a1d21" />
     <title>DraftCalc — Ölçü &amp; Mühendislik Hesap Makinesi</title>
@@ -14,12 +14,12 @@
     <meta property="og:site_name" content="DraftCalc // GloriousApps" />
     <meta property="og:url" content="https://gloriousapps.tech/draftcalc/" />
     <meta property="og:title" content="DraftCalc — Ölçü &amp; Mühendislik Hesap Makinesi" />
-    <meta property="og:description" content="Feet, inch ve kesirleri ondalığa çevirmeden hesaplayın. Alan, hacim, çatı, merdiven, metraj ve maliyet." />
+    <meta property="og:description" content="Feet, inch, kesir ve metrik ölçüleri ondalığa çevirmeden hesaplayın. İşler, çatı, merdiven, metraj, kesim listesi, maliyet ve teklif." />
     <meta property="og:image" content="https://gloriousapps.tech/assets/draftcalc/draftcalc-icon.png" />
     <meta property="og:image:alt" content="DraftCalc" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="DraftCalc — Ölçü &amp; Mühendislik Hesap Makinesi" />
-    <meta name="twitter:description" content="Feet, inch ve kesirleri ondalığa çevirmeden hesaplayın." />
+    <meta name="twitter:description" content="Feet, inch, kesir ve metrik ölçüleri ondalığa çevirmeden hesaplayın." />
     <meta name="twitter:image" content="https://gloriousapps.tech/assets/draftcalc/draftcalc-icon.png" />
 
     <link rel="icon" type="image/png" href="../assets/draftcalc/draftcalc-icon.png" />
@@ -56,6 +56,7 @@
       <nav class="dc-nav" data-label-tr="Sayfa içi gezinme" data-label-en="Page navigation" aria-label="Sayfa içi gezinme">
         <a href="#features"><span class="t-tr">Özellikler</span><span class="t-en">Features</span></a>
         <a href="#pro"><span class="t-tr">Pro</span><span class="t-en">Pro</span></a>
+        <a href="#tiers"><span class="t-tr">Sürümler</span><span class="t-en">Editions</span></a>
         <a href="#screens"><span class="t-tr">Ekranlar</span><span class="t-en">Screens</span></a>
         <a href="#platforms"><span class="t-tr">Platformlar</span><span class="t-en">Platforms</span></a>
         <a href="#desktop"><span class="t-tr">Masaüstü</span><span class="t-en">Desktop</span></a>
@@ -80,8 +81,8 @@
         <div>
           <span class="dc-status">
             <span class="dot" aria-hidden="true"></span>
-            <span class="t-tr">v1.0.0 · YAKINDA GOOGLE PLAY'DE</span>
-            <span class="t-en">v1.0.0 · COMING SOON ON GOOGLE PLAY</span>
+            <span class="t-tr">v1.0.0-beta5 · GOOGLE PLAY KAPALI TESTTE</span>
+            <span class="t-en">v1.0.0-beta5 · IN CLOSED TESTING ON GOOGLE PLAY</span>
           </span>
 
           <h1 class="t-tr">Şantiyede metreyle nasıl çalışıyorsanız <em>öyle hesaplayın</em>.</h1>
@@ -89,21 +90,24 @@
 
           <p class="lede">
             <span class="t-tr">
-              DraftCalc feet, inch ve kesirleri ondalığa çevirmeden toplar, çıkarır ve çarpar.
-              Alan ile hacmi aynı ekranda verir; Pro kilidiyle çatı, merdiven, metraj ve
-              maliyet hesabı açılır.
+              DraftCalc feet, inch ve kesirleri ondalığa çevirmeden toplar, çıkarır ve çarpar —
+              artık metre, desimetre, santimetre ve milimetre de aynı ifadenin içinde. Her hesap
+              adlandırdığınız işin altında birikir; Pro kilidiyle çatı, merdiven, metraj, kesim
+              listesi, fotoğraf ölçüleri ve teklif çıktısı açılır.
             </span>
             <span class="t-en">
               DraftCalc adds, subtracts and multiplies feet, inches and fractions without ever
-              converting to decimals. Area and volume land on the same screen, and the Pro
-              unlock adds roof, stairs, take-off and cost work.
+              converting to decimals — and now metres, decimetres, centimetres and millimetres
+              belong in the same expression. Every calculation collects under a job you name, and
+              the Pro unlock adds roof, stairs, take-off, cut lists, photo measurements and quote
+              exports.
             </span>
           </p>
 
           <div class="dc-expression" aria-hidden="true">
-            <span>5 FEET 3 1/2 INCH &times; 4</span>
+            <span>3 M 40 CM + 5 FEET 3 1/2 INCH</span>
             <span class="eq">=</span>
-            <span class="out">21 FEET 2 INCH</span>
+            <span class="out">16 FEET 5 3/8 INCH</span>
           </div>
 
           <div class="dc-cta-row">
@@ -119,8 +123,8 @@
           </div>
 
           <p class="dc-note">
-            <span class="t-tr">Sürüm 1.0.0 · kapalı test aşamasında · Android 8.0+ · masaüstü sürümü yakında</span>
-            <span class="t-en">Version 1.0.0 · in closed testing · Android 8.0+ · desktop version coming</span>
+            <span class="t-tr">Sürüm 1.0.0-beta5 · kapalı test aşamasında · Android 8.0+ · reklam yok, hesap açmak gerekmez · masaüstü sürümü yakında</span>
+            <span class="t-en">Version 1.0.0-beta5 · in closed testing · Android 8.0+ · no ads, no sign-in · desktop version coming</span>
           </p>
         </div>
 
@@ -156,11 +160,11 @@
           <p>
             <span class="t-tr">
               Her sonuç tam birim etiketiyle gelir; hangi değerin feet, hangisinin square inch
-              olduğunu aklınızda tutmanız gerekmez.
+              olduğunu aklınızda tutmanız gerekmez. Çekirdek hesaplar internet olmadan çalışır.
             </span>
             <span class="t-en">
               Every result carries its full unit label, so you never have to remember which
-              number was feet and which was square inches.
+              number was feet and which was square inches. The core calculations work offline.
             </span>
           </p>
         </div>
@@ -171,10 +175,42 @@
             <h3><span class="t-tr">Feet · Inch · Yard girişi</span><span class="t-en">Feet · inch · yard input</span></h3>
             <p>
               <span class="t-tr">
-                <code>5 FEET 3 1/2 INCH</code> biçiminde canlı ölçü oluşturun; son parçayı geri alın.
+                <code>5 FEET 3 1/2 INCH</code> biçiminde canlı ölçü oluşturun; son parçayı geri
+                alın. Kesirler 1/64'e kadar.
               </span>
               <span class="t-en">
-                Build a live <code>5 FEET 3 1/2 INCH</code> entry and undo the last part at any time.
+                Build a live <code>5 FEET 3 1/2 INCH</code> entry and undo the last part at any
+                time. Fractions go down to 1/64.
+              </span>
+            </p>
+          </article>
+
+          <article class="dc-feature">
+            <div class="ico" aria-hidden="true">🌍</div>
+            <h3><span class="t-tr">Metrik birimler</span><span class="t-en">Metric units</span></h3>
+            <p>
+              <span class="t-tr">
+                <code>M</code>, <code>DM</code>, <code>CM</code> ve <code>MM</code> tuşlarıyla
+                metrik giriş; birim sistemi Ayarlar'dan seçilir.
+              </span>
+              <span class="t-en">
+                Metric entry with the <code>M</code>, <code>DM</code>, <code>CM</code> and
+                <code>MM</code> keys; the unit system is chosen in Settings.
+              </span>
+            </p>
+          </article>
+
+          <article class="dc-feature">
+            <div class="ico" aria-hidden="true">➕</div>
+            <h3><span class="t-tr">Karışık birim aritmetiği</span><span class="t-en">Mixed-unit arithmetic</span></h3>
+            <p>
+              <span class="t-tr">
+                Metrik ve imperial ölçüleri tek ifadede toplayın, çıkarın, çarpın; sonucu
+                istediğiniz birimde okuyun.
+              </span>
+              <span class="t-en">
+                Add, subtract and multiply metric and imperial measurements in one expression,
+                then read the result in the unit you need.
               </span>
             </p>
           </article>
@@ -210,10 +246,12 @@
             <h3><span class="t-tr">Conv dönüşüm zinciri</span><span class="t-en">Conv conversion chain</span></h3>
             <p>
               <span class="t-tr">
-                <code>Conv</code> tuşuyla feet – inch – yard arasında zincirleme dönüşüm.
+                <code>Conv</code> tuşuyla feet, inch, yard ve metrik birimler arasında zincirleme
+                dönüşüm.
               </span>
               <span class="t-en">
-                Chain feet – inch – yard conversions with the <code>Conv</code> key.
+                Chain conversions between feet, inches, yards and the metric units with the
+                <code>Conv</code> key.
               </span>
             </p>
           </article>
@@ -232,14 +270,31 @@
           </article>
 
           <article class="dc-feature">
+            <div class="ico" aria-hidden="true">🗂️</div>
+            <h3><span class="t-tr">İşler</span><span class="t-en">Jobs</span></h3>
+            <p>
+              <span class="t-tr">
+                Hesap geçmişi, metraj girdileri ve fotoğraflar adlandırdığınız işin altında durur.
+                Ücretsiz sürümde tek iş, Pro'da sınırsız.
+              </span>
+              <span class="t-en">
+                History, take-off entries and photos stay under the job you name. One job in the
+                free version, unlimited with Pro.
+              </span>
+            </p>
+          </article>
+
+          <article class="dc-feature">
             <div class="ico" aria-hidden="true">🧾</div>
             <h3><span class="t-tr">Tape / geçmiş</span><span class="t-en">Tape / history</span></h3>
             <p>
               <span class="t-tr">
-                Yapılan hesaplar kaydedilir; önceki sonuçları yeniden kullanabilirsiniz.
+                Girilen birimleri ve doğru biçimlenmiş sonucu gösterir; önceki sonuçları yeniden
+                kullanabilirsiniz. Ücretsiz sürümde son 10 kayıt.
               </span>
               <span class="t-en">
-                Calculations are kept on tape so earlier results can be reused.
+                Shows the units entered and the correctly formatted result, and earlier results
+                can be reused. The free version keeps the last 10 entries.
               </span>
             </p>
           </article>
@@ -250,24 +305,42 @@
             <p>
               <span class="t-tr">
                 Kesir hassasiyeti 1/2 – 1/64; normal ve mühendislik ondalık hanesi 1 – 6.
+                Otomatik, dikey veya yatay görünüm.
               </span>
               <span class="t-en">
                 Fraction precision from 1/2 to 1/64; normal and engineering decimals from 1 to 6.
+                Automatic, portrait or landscape layout.
+              </span>
+            </p>
+          </article>
+
+          <article class="dc-feature">
+            <div class="ico" aria-hidden="true">🎓</div>
+            <h3><span class="t-tr">Uygulama içi rehberler</span><span class="t-en">In-app guides</span></h3>
+            <p>
+              <span class="t-tr">
+                Hesap makinesi ve Pro araçları için adım adım kullanım rehberleri uygulamanın
+                içinde duruyor.
+              </span>
+              <span class="t-en">
+                Step-by-step guides for the calculator and for the Pro tools, inside the app.
               </span>
             </p>
           </article>
 
           <article class="dc-feature">
             <div class="ico" aria-hidden="true">✨</div>
-            <h3><span class="t-tr">Aero Glass teması</span><span class="t-en">Aero Glass theme</span></h3>
+            <h3><span class="t-tr">Prism teması</span><span class="t-en">Prism theme</span></h3>
             <p>
               <span class="t-tr">
-                Renklerini koruyan parlak cam tuşlar, yansıma ve derinlik; koyu tema ve Android
-                haptic geri bildirimiyle birlikte.
+                Arkasındaki yüzeyi kıran yarı saydam cam tuşlar: gerçek bulanıklık, tuşun üstünde
+                ışık yayı ve cam kalınlığından sızan parlama. Koyu ve aydınlık modun kendi renkleri
+                var. Pro ile açılır.
               </span>
               <span class="t-en">
-                Glossy glass keys that keep their colour, with reflections and depth, alongside
-                the dark theme and Android haptic feedback.
+                Translucent glass keys that refract the surface behind them: a real backdrop blur,
+                a specular arc across the key and light leaking through the glass thickness. Dark
+                and light mode each get their own tints. Unlocked with Pro.
               </span>
             </p>
           </article>
@@ -284,40 +357,60 @@
           </div>
           <p style="margin-top: 0.7rem; color: var(--dc-sub); max-width: 46rem;">
             <span class="t-tr">
-              Pro kilidi açıldığında hesap makinesi, günlük işin tamamını kapsayan
-              mühendislik modüllerine dönüşür.
+              Pro kilidi açıldığında hesap makinesi, günlük işin tamamını kapsayan mühendislik
+              modüllerine dönüşür. Tek seferlik satın alma — abonelik yok.
             </span>
             <span class="t-en">
               With the Pro unlock the calculator turns into the engineering modules that cover
-              the whole working day.
+              the whole working day. One purchase, no subscription.
             </span>
           </p>
 
           <ul class="dc-pro-list">
             <li>
               <strong><span class="t-tr">Çatı &amp; mertek</span><span class="t-en">Roof &amp; rafters</span></strong>
-              <span class="t-tr">Eğim, mertek boyu ve kesim açıları.</span>
-              <span class="t-en">Pitch, rafter length and cut angles.</span>
+              <span class="t-tr">Eğim, mertek boyu, mahya–dere, jack mertekleri ve plumb/level kesim açıları.</span>
+              <span class="t-en">Pitch, rafter length, hip/valley, jack rafters and plumb/level cut angles.</span>
             </li>
             <li>
               <strong><span class="t-tr">Merdiven</span><span class="t-en">Stairs</span></strong>
-              <span class="t-tr">Basamak sayısı, rıht ve basamak genişliği.</span>
-              <span class="t-en">Number of steps, riser and tread sizing.</span>
+              <span class="t-tr">Rıht ve basamak düzeni, kiriş boyu, eğim açısı ve merdiven boşluğu.</span>
+              <span class="t-en">Riser and tread layout, stringer length, incline angle and the stairwell opening.</span>
             </li>
             <li>
               <strong><span class="t-tr">Metraj</span><span class="t-en">Take-off</span></strong>
-              <span class="t-tr">Malzeme miktarlarını kalem kalem çıkarın.</span>
-              <span class="t-en">Work material quantities out line by line.</span>
+              <span class="t-tr">Beton, temel, alçıpan, dikme, fayans, boya, kazı, blok ve board feet — her birinde zayiat oranı.</span>
+              <span class="t-en">Concrete, footings, drywall, studs, tile, paint, excavation, block and board feet — each with a waste allowance.</span>
+            </li>
+            <li>
+              <strong><span class="t-tr">Kesim listesi</span><span class="t-en">Cut list</span></strong>
+              <span class="t-tr">Stok boyu, testere payı ve baş kesme payına göre çubuk çubuk kesim planı; kullanılabilir artan ile gerçek zayiat ayrı gösterilir.</span>
+              <span class="t-en">A bar-by-bar cutting plan from stock length, saw kerf and end trim, keeping reusable offcut apart from real scrap.</span>
+            </li>
+            <li>
+              <strong><span class="t-tr">Fotoğraf ölçüleri</span><span class="t-en">Photo measurements</span></strong>
+              <span class="t-tr">İş fotoğrafına ölçü pini veya ölçü çizgisi iğneleyin; pinler taşınır ve düzenlenir.</span>
+              <span class="t-en">Pin a measurement, or a measurement line, onto a job photo; pins can be dragged and edited.</span>
+            </li>
+            <li>
+              <strong><span class="t-tr">Sınırsız iş ve geçmiş</span><span class="t-en">Unlimited jobs and history</span></strong>
+              <span class="t-tr">Her şantiye kendi işinde; tape kaydı sınırsız.</span>
+              <span class="t-en">A job per site, with an unlimited tape.</span>
             </li>
             <li>
               <strong><span class="t-tr">Maliyet</span><span class="t-en">Cost</span></strong>
-              <span class="t-tr">Birim fiyatlarla toplam maliyet.</span>
-              <span class="t-en">Totals from unit prices.</span>
+              <span class="t-tr">Birim fiyat, kâr marjı ve genel gider yüzdesiyle toplam tutar.</span>
+              <span class="t-en">Totals from unit prices, with margin and overhead percentages.</span>
             </li>
             <li>
               <strong><span class="t-tr">PDF &amp; CSV teklif</span><span class="t-en">PDF &amp; CSV quote</span></strong>
-              <span class="t-tr">Hesabı teklif olarak dışa aktarın.</span>
-              <span class="t-en">Export the calculation as a quote.</span>
+              <span class="t-tr">Girdiler, metraj ve maliyet tek föyde; başlıkta iş ve müşteri bilgisi.</span>
+              <span class="t-en">Inputs, take-off and cost in one sheet, headed with the job and client details.</span>
+            </li>
+            <li>
+              <strong><span class="t-tr">Prism tema</span><span class="t-en">Prism theme</span></strong>
+              <span class="t-tr">Yarı saydam cam tuşlar; koyu veya aydınlık modda.</span>
+              <span class="t-en">Translucent glass keys, in dark or light mode.</span>
             </li>
             <li>
               <strong><span class="t-tr">Türkçe &amp; İngilizce</span><span class="t-en">Turkish &amp; English</span></strong>
@@ -325,6 +418,98 @@
               <span class="t-en">The interface and the exports in both languages.</span>
             </li>
           </ul>
+        </div>
+      </section>
+
+      <!-- EDITIONS -->
+      <section class="wrap dc-section" id="tiers">
+        <div class="dc-section-head">
+          <p class="dc-eyebrow">
+            <span class="t-tr">// sürümler</span>
+            <span class="t-en">// editions</span>
+          </p>
+          <h2 class="t-tr">Tek uygulama, iki sürüm</h2>
+          <h2 class="t-en">One app, two editions</h2>
+          <p>
+            <span class="t-tr">
+              Hesap makinesinin tamamı ücretsiz sürümde çalışır. Pro, uygulama içinden tek
+              seferlik satın almayla açılır ve Google Play üzerinden geri yüklenebilir.
+            </span>
+            <span class="t-en">
+              The whole calculator works in the free version. Pro is unlocked with a single
+              in-app purchase and can be restored through Google Play.
+            </span>
+          </p>
+        </div>
+
+        <div class="dc-split">
+          <div class="dc-panel">
+            <h3><span class="t-tr">Ücretsiz</span><span class="t-en">Free</span></h3>
+            <ul class="dc-specs">
+              <li>
+                <span class="t-tr">Imperial &amp; metrik giriş</span><span class="t-en">Imperial &amp; metric entry</span>
+                <span class="val">✓</span>
+              </li>
+              <li>
+                <span class="t-tr">Karışık birim, alan ve hacim</span><span class="t-en">Mixed units, area and volume</span>
+                <span class="val">✓</span>
+              </li>
+              <li>
+                <span class="t-tr">Hafıza tuşları</span><span class="t-en">Memory keys</span>
+                <span class="val">✓</span>
+              </li>
+              <li>
+                <span class="t-tr">İş sayısı</span><span class="t-en">Jobs</span>
+                <span class="val">1</span>
+              </li>
+              <li>
+                <span class="t-tr">Tape kaydı</span><span class="t-en">Tape</span>
+                <span class="val t-tr">son 10</span>
+                <span class="val t-en">last 10</span>
+              </li>
+              <li>
+                <span class="t-tr">Reklam</span><span class="t-en">Ads</span>
+                <span class="val t-tr">yok</span>
+                <span class="val t-en">none</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="dc-panel">
+            <h3><span class="t-tr">Pro</span><span class="t-en">Pro</span></h3>
+            <ul class="dc-specs">
+              <li>
+                <span class="t-tr">Çatı, merdiven, metraj, maliyet</span><span class="t-en">Roof, stairs, take-off, cost</span>
+                <span class="val">✓</span>
+              </li>
+              <li>
+                <span class="t-tr">Kesim listesi</span><span class="t-en">Cut list</span>
+                <span class="val">✓</span>
+              </li>
+              <li>
+                <span class="t-tr">Fotoğraf ölçüleri</span><span class="t-en">Photo measurements</span>
+                <span class="val">✓</span>
+              </li>
+              <li>
+                <span class="t-tr">İş sayısı ve geçmiş</span><span class="t-en">Jobs and history</span>
+                <span class="val t-tr">sınırsız</span>
+                <span class="val t-en">unlimited</span>
+              </li>
+              <li>
+                <span class="t-tr">PDF &amp; CSV teklif</span><span class="t-en">PDF &amp; CSV quote</span>
+                <span class="val">✓</span>
+              </li>
+              <li>
+                <span class="t-tr">Prism tema</span><span class="t-en">Prism theme</span>
+                <span class="val">✓</span>
+              </li>
+              <li>
+                <span class="t-tr">Satın alma</span><span class="t-en">Purchase</span>
+                <span class="val t-tr">tek seferlik</span>
+                <span class="val t-en">one-time</span>
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -396,7 +581,7 @@
             <ul class="dc-specs">
               <li>
                 <span class="t-tr">Android sürümü</span><span class="t-en">Android version</span>
-                <span class="val">v1.0.0</span>
+                <span class="val">v1.0.0-beta5</span>
               </li>
               <li>
                 <span class="t-tr">Masaüstü sürümü</span><span class="t-en">Desktop version</span>
@@ -412,21 +597,26 @@
                 <span class="val t-tr">Kapalı test</span>
                 <span class="val t-en">Closed testing</span>
               </li>
+              <li>
+                <span class="t-tr">Güncellemeler</span><span class="t-en">Updates</span>
+                <span class="val t-tr">Google Play üzerinden</span>
+                <span class="val t-en">Through Google Play</span>
+              </li>
             </ul>
             <p class="dc-keys-note">
               <span class="t-tr">
                 Masaüstü sürümü aynı hesaplama motorunu kullanır; geniş ekrana göre yerleşen
-                arayüzüyle gelir.
+                arayüzüyle gelir. Dağıtım için Microsoft Store planlanıyor.
               </span>
               <span class="t-en">
                 The desktop version runs the same calculation engine, with a layout made for a
-                wide screen.
+                wide screen. A Microsoft Store release is planned for it.
               </span>
             </p>
           </div>
 
-          <!-- The keyboard-shortcut panel goes here once the desktop version ships.
-               Its styles (.dc-keys, kbd) are kept in style.css for that. -->
+          <!-- The keyboard-shortcut panel lives in the desktop section below until the
+               desktop version ships. Its styles (.dc-keys, kbd) are in style.css. -->
         </div>
       </section>
 
@@ -436,13 +626,15 @@
           <p>
             <span class="t-tr">
               <strong>Veriniz cihazınızda kalır.</strong> DraftCalc hesap açmanızı istemez,
-              analitik SDK'sı veya reklam izleyicisi içermez; hesaplar, ayarlar ve geçmiş
-              yalnızca cihazda tutulur.
+              analitik SDK'sı veya reklam izleyicisi içermez; işler, hesaplar, fotoğraflar ve
+              ayarlar yalnızca cihazda tutulur. Satın alma Google Play üzerinden yürür; uygulama
+              satın alma bilgisini hiçbir sunucuya göndermez.
             </span>
             <span class="t-en">
               <strong>Your data stays on your device.</strong> DraftCalc asks for no account and
-              ships no analytics SDK or ad tracker; calculations, settings and history stay on
-              the device.
+              ships no analytics SDK or ad tracker; jobs, calculations, photos and settings stay
+              on the device. The purchase runs through Google Play, and the app sends no purchase
+              data to any server.
             </span>
           </p>
           <div class="links">
@@ -472,12 +664,12 @@
             <p>
               <span class="t-tr">
                 DraftCalc'in masaüstü sürümü yolda. Geniş ekranda tuş takımı sağa geçer, ekran
-                sola; Android sürümüyle aynı hesaplama motorunu kullanır.
+                sola; Android sürümüyle aynı hesaplama motorunu kullanır ve klavyeden sürülebilir.
               </span>
               <span class="t-en">
                 The desktop version of DraftCalc is on the way. On a wide screen the keypad moves
                 to the right and the display to the left, running the same calculation engine as
-                the Android version.
+                the Android version — and it can be driven from the keyboard.
               </span>
             </p>
             <ul class="dc-specs">
@@ -492,11 +684,42 @@
                 <span class="val t-en">Wide-screen layout</span>
               </li>
               <li>
+                <span class="t-tr">Dağıtım</span><span class="t-en">Distribution</span>
+                <span class="val t-tr">Microsoft Store planlanıyor</span>
+                <span class="val t-en">Microsoft Store planned</span>
+              </li>
+              <li>
                 <span class="t-tr">Durum</span><span class="t-en">Status</span>
                 <span class="val t-tr">Yakında</span>
                 <span class="val t-en">Soon</span>
               </li>
             </ul>
+            <div class="dc-keys" aria-hidden="true">
+              <kbd>0–9</kbd>
+              <kbd>.</kbd>
+              <kbd>+</kbd>
+              <kbd>−</kbd>
+              <kbd>*</kbd>
+              <kbd>/</kbd>
+              <kbd>Enter</kbd>
+              <kbd>Backspace</kbd>
+              <kbd>Esc</kbd>
+              <kbd>F</kbd>
+              <kbd>I</kbd>
+              <kbd>Y</kbd>
+              <kbd>C</kbd>
+            </div>
+            <p class="dc-keys-note">
+              <span class="t-tr">
+                Klavye kısayolları: F Feet, I Inch, Y Yard, C Conv; numpad bölü işareti bölme
+                yapar, normal bölü işareti kesir çizgisi açar, Backspace son parçayı siler.
+              </span>
+              <span class="t-en">
+                Keyboard shortcuts: F for feet, I for inch, Y for yard, C for conv; the numpad
+                slash divides while the main slash starts a fraction, and Backspace drops the last
+                part.
+              </span>
+            </p>
           </div>
 
           <figure class="dc-window">
