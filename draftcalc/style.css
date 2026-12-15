@@ -471,6 +471,15 @@ a {
   gap: 1.1rem;
 }
 
+/* Six shots: auto-fit would make five columns on a wide screen and leave the
+   sixth alone on a row of its own. Three columns divide them evenly, and the
+   screens are big enough to read. */
+@media (min-width: 720px) {
+  .dc-shots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .dc-shot figure {
   margin: 0;
 }
