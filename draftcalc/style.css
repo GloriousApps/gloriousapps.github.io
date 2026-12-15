@@ -1,7 +1,7 @@
 /* ==========================================================================
    DRAFTCALC // PRODUCT SITE
    Carries the app's own identity rather than the Tooling Lab's: the dark
-   slate the calculator runs on, its teal accent, the Aero Glass panels and
+   slate the calculator runs on, its teal accent, the Prism-style panels and
    the coloured key row that people recognise from the keypad.
    ========================================================================== */
 
@@ -73,7 +73,7 @@ a {
   padding: 0 clamp(1rem, 5vw, 2.5rem);
 }
 
-/* --- Aero Glass panel, the app's signature surface ------------------------ */
+/* --- Glass panel surface -------------------------------------------------- */
 .glass {
   background: rgba(15, 31, 48, 0.55);
   border: 1px solid rgba(174, 215, 255, 0.18);
@@ -109,17 +109,6 @@ a {
 .dc-logo img {
   height: 30px;
   width: auto;
-}
-
-.dc-logo .pro-chip {
-  font-family: var(--font-mono);
-  font-size: 0.56rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #241a00;
-  background: var(--dc-secondary);
-  border-radius: 999px;
-  padding: 2px 8px;
 }
 
 .dc-nav {
@@ -466,6 +455,13 @@ a {
   margin-top: 0.25rem;
   font-size: 0.86rem;
   color: var(--dc-sub);
+}
+
+.dc-pro-list strong span {
+  margin-top: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--dc-ink);
 }
 
 /* --- Screenshots ---------------------------------------------------------- */
