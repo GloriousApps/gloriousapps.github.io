@@ -313,11 +313,27 @@ a {
   box-shadow: var(--dc-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
-.dc-device img {
+.dc-device img,
+.dc-device video {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 18px;
+}
+
+/* The hero reel is decoration: anyone who has asked their system to cut motion
+   gets the poster frame instead, which carries the same headline. */
+@media (prefers-reduced-motion: reduce) {
+  .dc-device video {
+    display: none;
+  }
+  .dc-device .dc-device-still {
+    display: block;
+  }
+}
+
+.dc-device .dc-device-still {
+  display: none;
 }
 
 /* --- Key strip: the keypad's colour language, used as a divider ---------- */

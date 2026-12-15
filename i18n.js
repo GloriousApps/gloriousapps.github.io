@@ -44,6 +44,28 @@
       if (label) labelled[i].setAttribute('aria-label', label);
     }
 
+    /* Media that exists in both languages, such as the DraftCalc hero reel.
+       A <video> will not pick up a new src until load() is called, and a muted
+       autoplaying loop has to be told to start again afterwards. */
+    var media = document.querySelectorAll('[data-src-tr][data-src-en]');
+    for (var m = 0; m < media.length; m++) {
+      var el = media[m];
+      var poster = el.getAttribute('data-poster-' + lang);
+      if (poster) el.setAttribute('poster', poster);
+
+      var src = el.getAttribute('data-src-' + lang);
+      if (!src || el.getAttribute('src') === src) continue;
+      el.setAttribute('src', src);
+      if (typeof el.load !== 'function') continue;
+      el.load();
+      if (!el.autoplay) continue;
+      var started = el.play();
+      if (started && typeof started.catch === 'function') {
+        /* The browser refused to autoplay: the poster frame stands in for it. */
+        started.catch(function () {});
+      }
+    }
+
     var tipped = document.querySelectorAll('[data-tip-tr][data-tip-en]');
     for (var j = 0; j < tipped.length; j++) {
       var tip = tipped[j].getAttribute('data-tip-' + lang);
