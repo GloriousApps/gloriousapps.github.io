@@ -35,7 +35,7 @@
       (function () {
         var lang = 'tr';
         try {
-          var stored = localStorage.getItem('gloriousapps-lang');
+          var stored = localStorage.getItem('glmboys-lang') || localStorage.getItem('gloriousapps-lang');
           if (stored === 'tr' || stored === 'en') lang = stored;
         } catch (e) {}
         document.documentElement.setAttribute('data-lang', lang);
@@ -674,7 +674,7 @@
             <span>•</span>
             <a href="terms/"><span class="t-tr">Şartlar</span><span class="t-en">Terms</span></a>
             <span>•</span>
-            <a href="mailto:admin@gloriousapps.tech">admin@gloriousapps.tech</a>
+            <a href="mailto:admin@glmboys.tr">admin@glmboys.tr</a>
           </nav>
         </footer>
       </div>

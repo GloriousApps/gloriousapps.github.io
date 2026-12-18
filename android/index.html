@@ -39,7 +39,7 @@
       (function () {
         var lang = 'tr';
         try {
-          var stored = localStorage.getItem('gloriousapps-lang');
+          var stored = localStorage.getItem('glmboys-lang') || localStorage.getItem('gloriousapps-lang');
           if (stored === 'tr' || stored === 'en') lang = stored;
         } catch (e) {}
         document.documentElement.setAttribute('data-lang', lang);
@@ -482,10 +482,10 @@
                 <span>🐙 GITHUB REPOSITORIES</span>
                 <span>@GLMBOYS ↗</span>
               </a>
-              <a class="btn-connect" href="mailto:admin@gloriousapps.tech">
+              <a class="btn-connect" href="mailto:admin@glmboys.tr">
                 <span class="t-tr">✉️ DOĞRUDAN E-POSTA</span>
                 <span class="t-en">✉️ DIRECT EMAIL</span>
-                <span>admin@gloriousapps.tech ↗</span>
+                <span>admin@glmboys.tr ↗</span>
               </a>
             </div>
           </div>

@@ -1,4 +1,4 @@
-/* GloriousApps // language switch.
+/* GLMBOYS // language switch.
    The visible copy is swapped by i18n.css; this file only persists the
    choice, keeps <html lang> honest for screen readers and translators, and
    fills in the handful of strings that live in attributes rather than text
@@ -6,12 +6,14 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'gloriousapps-lang';
+  var STORAGE_KEY = 'glmboys-lang';
+  var LEGACY_STORAGE_KEY = 'gloriousapps-lang';
   var DEFAULT_LANG = 'tr';
 
   function read() {
     try {
-      var stored = window.localStorage.getItem(STORAGE_KEY);
+      var stored = window.localStorage.getItem(STORAGE_KEY) ||
+        window.localStorage.getItem(LEGACY_STORAGE_KEY);
       if (stored === 'tr' || stored === 'en') return stored;
     } catch (err) {
       /* private mode or blocked storage: fall through to the default */
@@ -106,5 +108,5 @@
     init();
   }
 
-  window.GloriousLang = { set: setLang, get: read };
+  window.GLMBoysLang = { set: setLang, get: read };
 })();

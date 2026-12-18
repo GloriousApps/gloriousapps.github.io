@@ -37,7 +37,7 @@
       (function () {
         var lang = 'tr';
         try {
-          var stored = localStorage.getItem('gloriousapps-lang');
+          var stored = localStorage.getItem('glmboys-lang') || localStorage.getItem('gloriousapps-lang');
           if (stored === 'tr' || stored === 'en') lang = stored;
         } catch (e) {}
         document.documentElement.setAttribute('data-lang', lang);
@@ -200,7 +200,7 @@
         <span>•</span>
         <a href="https://github.com/GLMBOYS" target="_blank" rel="noreferrer">GitHub ↗</a>
         <span>•</span>
-        <a href="mailto:admin@gloriousapps.tech">admin@gloriousapps.tech</a>
+        <a href="mailto:admin@glmboys.tr">admin@glmboys.tr</a>
       </nav>
     </footer>
 
