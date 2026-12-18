@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "https://glmboys.tr/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://glmboys.tr/:path*",
+      "permanent": true
+    }
+  ]
+}
