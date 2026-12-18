@@ -169,13 +169,8 @@ body {
   position: relative;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
-  background: #ffffff;
-  border: 1px solid var(--border-mid);
   display: grid;
   place-items: center;
-  overflow: hidden;
-  box-shadow: 0 0 10px rgba(0, 242, 254, 0.15);
 }
 
 .brand-logo {
