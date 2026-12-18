@@ -77,7 +77,7 @@ body {
 .gate-brand img {
   width: 34px;
   height: 34px;
-  border-radius: 50%;
+  object-fit: contain;
 }
 
 .gate-brand .sub {
